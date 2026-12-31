@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Угадай Мелодию — Музыкальный Конкурс</title>
+    <title>Угадай Мелодию: Русские Хиты — Music Quiz RU</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Montserrat -->
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <!-- QRCode.js for instant room joining -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- Font Awesome for crisp icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -36,20 +36,16 @@
                             cyan: '#06b6d4',
                             pink: '#ec4899',
                             gold: '#f59e0b',
+                            green: '#1db954',
                         }
                     },
                     animation: {
-                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-fast': 'pulse 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
                     },
                     keyframes: {
-                        glow: {
-                            '0%': { boxShadow: '0 0 15px rgba(168, 85, 247, 0.4), 0 0 30px rgba(6, 182, 212, 0.2)' },
-                            '100%': { boxShadow: '0 0 25px rgba(236, 72, 153, 0.7), 0 0 50px rgba(168, 85, 247, 0.4)' },
-                        },
                         pop: {
-                            '0%': { transform: 'scale(0.85)', opacity: '0' },
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
                             '100%': { transform: 'scale(1)', opacity: '1' },
                         }
                     }
@@ -62,43 +58,40 @@
         body {
             background-color: #070611;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 50%);
+                radial-gradient(circle at 12% 12%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.13) 0%, transparent 50%);
             background-attachment: fixed;
             color: #f8fafc;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Glassmorphism panels */
         .glass {
             background: rgba(22, 19, 50, 0.65);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
         }
 
         .glass-strong {
-            background: rgba(15, 13, 35, 0.85);
+            background: rgba(14, 12, 34, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.13);
         }
 
-        /* Huge tactile buzzer button */
         .buzzer-btn {
             background: radial-gradient(circle at 35% 25%, #ff4d94 0%, #e11d48 45%, #881337 100%);
             box-shadow: 
                 0 14px 0 #4c0519,
                 0 20px 45px rgba(225, 29, 72, 0.55),
                 inset 0 4px 12px rgba(255, 255, 255, 0.45);
-            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
             user-select: none;
         }
 
-        .buzzer-btn:active:not(:disabled),
-        .buzzer-btn.pressed {
+        .buzzer-btn:active:not(:disabled) {
             transform: translateY(10px) scale(0.97);
             box-shadow: 
                 0 4px 0 #4c0519,
@@ -110,22 +103,19 @@
             background: radial-gradient(circle at 35% 25%, #475569 0%, #334155 50%, #1e293b 100%);
             box-shadow: 0 8px 0 #0f172a, 0 10px 20px rgba(0, 0, 0, 0.4);
             cursor: not-allowed;
-            opacity: 0.7;
+            opacity: 0.72;
         }
 
-        /* Gold First-Note badge glow */
         .gold-shine {
             background: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #d97706 100%);
             box-shadow: 0 0 25px rgba(245, 158, 11, 0.65);
         }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: rgba(15, 13, 35, 0.5); }
         ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.4); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.7); }
 
-        #qrcode img {
+        #qrcode img, #qrcode canvas {
             margin: 0 auto;
             border-radius: 12px;
             padding: 8px;
@@ -135,13 +125,16 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-neon-pink selection:text-white">
 
-    <!-- Hidden Audio Element for Web Audio API + iTunes / Local MP3 -->
+    <!-- Hidden Audio Element -->
     <audio id="quizAudio" crossorigin="anonymous" preload="auto"></audio>
 
-    <!-- Toast Notification Container (No browser alert/confirm) -->
+    <!-- Global Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Toast Notifications -->
     <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Custom Modal Container -->
+    <!-- Custom Modal (No alert/confirm) -->
     <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
         <div class="glass-strong rounded-3xl p-6 max-w-md w-full border border-white/15 shadow-2xl animate-pop">
             <h3 id="modalTitle" class="text-xl font-display font-bold text-white mb-2">Подтверждение</h3>
@@ -150,90 +143,95 @@
         </div>
     </div>
 
-    <!-- Top Navigation Bar -->
+    <!-- Top Header -->
     <header class="sticky top-0 z-40 glass border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <button onclick="app.confirmGoHome()" class="flex items-center gap-3 group text-left">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple via-neon-pink to-neon-cyan flex items-center justify-center shadow-lg shadow-neon-purple/30 group-hover:scale-105 transition">
                     <i class="fa-solid fa-music text-white text-lg"></i>
                 </div>
                 <div>
-                    <div class="font-display font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-                        УГАДАЙ МЕЛОДИЮ
+                    <div class="font-display font-black text-sm sm:text-lg tracking-tight bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
+                        УГАДАЙ МЕЛОДИЮ <span class="text-neon-pink">RU</span>
                     </div>
-                    <div class="text-[11px] text-slate-400 font-medium tracking-wider uppercase">Music Quiz Show</div>
+                    <div class="text-[10px] sm:text-[11px] text-slate-400 font-semibold tracking-wider uppercase">Только русские и СНГ хиты</div>
                 </div>
             </button>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-2">
+                <!-- Connection Status Pill -->
+                <div id="connStatusPill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>Подключение...</span>
+                </div>
                 <div id="headerRoomBadge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-bold">
-                    <span class="text-slate-400">КОМНАТА:</span>
+                    <span class="text-slate-400 hidden sm:inline">КОМНАТА:</span>
                     <span id="headerRoomCode" class="font-mono text-neon-cyan tracking-widest">----</span>
                 </div>
-                <div id="headerFilterBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                <div id="headerFilterBadge" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span>Фильтр мата: ВКЛ</span>
                 </div>
                 <button id="headerHomeBtn" onclick="app.confirmGoHome()" class="hidden px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition">
-                    <i class="fa-solid fa-house mr-1"></i> Меню
+                    <i class="fa-solid fa-house sm:mr-1"></i> <span class="hidden sm:inline">Меню</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Application Container -->
+    <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
 
         <!-- ========================================================= -->
-        <!-- VIEW 1: LANDING / ROLE SELECTION                          -->
+        <!-- VIEW 1: HOME / ROLE SELECTION                             -->
         <!-- ========================================================= -->
         <section id="view-home" class="space-y-8 animate-pop">
-            <div class="text-center max-w-3xl mx-auto space-y-4 pt-2 sm:pt-6">
+            <div class="text-center max-w-3xl mx-auto space-y-4 pt-2 sm:pt-4">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neon-purple/15 border border-neon-purple/30 text-purple-300 text-xs sm:text-sm font-semibold">
-                    <i class="fa-solid fa-bolt text-neon-gold"></i>
-                    <span>Мультиплеер по Wi-Fi • Хиты 80-х — 2020-х • Программный фильтр мата</span>
+                    <i class="fa-solid fa-fire text-neon-gold"></i>
+                    <span>140+ русских хитов 80-х — 2020-х • Spotify API • Онлайн-комнаты</span>
                 </div>
                 <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl leading-tight tracking-tight">
-                    Музыкальный баттл <br>
+                    Русские хиты <br>
                     <span class="bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink bg-clip-text text-transparent">
                         с первой ноты!
                     </span>
                 </h1>
                 <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                    Подключайте друзей со смартфонов по QR-коду, играйте каждый за себя или командами. 
-                    Чем быстрее нажата кнопка — тем выше множитель очков (до <span class="text-neon-gold font-bold">×3.0</span>!).
+                    От «Белых роз» и Кино до Элджея, Big Baby Tape, ANNA ASTI и MACAN. 
+                    Подключайтесь с телефонов по QR-коду, играйте командами и получайте до <span class="text-neon-gold font-bold">×3.0 баллов</span> за реакцию!
                 </p>
             </div>
 
             <!-- 3 Role Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-                <!-- Card 1: Host -->
-                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-purple/30 hover:border-neon-purple/70 transition group relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-purple/20 rounded-full blur-2xl group-hover:bg-neon-purple/30 transition"></div>
+                <!-- Host -->
+                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-purple/35 hover:border-neon-purple/80 transition group relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-purple/20 rounded-full blur-2xl group-hover:bg-neon-purple/35 transition"></div>
                     <div>
                         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple to-indigo-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-neon-purple/30 mb-5">
                             <i class="fa-solid fa-tv"></i>
                         </div>
-                        <h2 class="font-display font-bold text-xl text-white mb-2">Создать игру</h2>
+                        <h2 class="font-display font-bold text-xl text-white mb-2">Создать комнату</h2>
                         <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Экран ведущего (ноутбук или ТВ). Создаёт комнату с 4-значным кодом и QR-кодом для подключения игроков с телефонов.
+                            Экран ведущего (ноутбук или ТВ). Генерирует 4-значный код и QR-код, чтобы друзья подключились со своих телефонов.
                         </p>
                     </div>
-                    <button onclick="app.startHostFlow()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neon-purple to-neon-pink hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-neon-purple/25 transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-plus"></i> Создать комнату
+                    <button id="btnCreateRoomHome" onclick="app.startHostFlow()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neon-purple to-neon-pink hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-neon-purple/25 transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Создать комнату (Ведущий)
                     </button>
                 </div>
 
-                <!-- Card 2: Player Controller -->
-                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-cyan/30 hover:border-neon-cyan/70 transition group relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-cyan/20 rounded-full blur-2xl group-hover:bg-neon-cyan/30 transition"></div>
+                <!-- Player -->
+                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-cyan/35 hover:border-neon-cyan/80 transition group relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-cyan/20 rounded-full blur-2xl group-hover:bg-neon-cyan/35 transition"></div>
                     <div>
                         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan to-blue-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-neon-cyan/30 mb-5">
                             <i class="fa-solid fa-mobile-screen-button"></i>
                         </div>
                         <h2 class="font-display font-bold text-xl text-white mb-2">Войти как игрок</h2>
                         <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Превращает ваш смартфон в игровой пульт с огромной кнопкой «ЗНАЮ!», вибрацией и полем для быстрого ответа.
+                            Мобильный пульт с огромной кнопкой «ЗНАЮ!», мгновенной фиксацией первого нажатия и полем для ответа.
                         </p>
                     </div>
                     <button onclick="app.showJoinScreen()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neon-cyan to-blue-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-neon-cyan/25 transition active:scale-95 flex items-center justify-center gap-2">
@@ -241,16 +239,16 @@
                     </button>
                 </div>
 
-                <!-- Card 3: Quick Local Mode -->
-                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-gold/30 hover:border-neon-gold/70 transition group relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-gold/20 rounded-full blur-2xl group-hover:bg-neon-gold/30 transition"></div>
+                <!-- Local -->
+                <div class="glass rounded-3xl p-6 flex flex-col justify-between border border-neon-gold/35 hover:border-neon-gold/80 transition group relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-neon-gold/20 rounded-full blur-2xl group-hover:bg-neon-gold/35 transition"></div>
                     <div>
                         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-gold to-orange-600 flex items-center justify-center text-2xl text-white shadow-lg shadow-neon-gold/30 mb-5">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                         <h2 class="font-display font-bold text-xl text-white mb-2">Быстрый локальный режим</h2>
                         <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                            Игра на одном экране без второго телефона! Протестируйте плеер, фильтр мата, команды и кнопки игроков прямо сейчас.
+                            Игра на одном экране без телефонов (поддержка клавиш 1–8). Идеально для компании у одного ноутбука.
                         </p>
                     </div>
                     <button onclick="app.startLocalFlow()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-amber-500/25 transition active:scale-95 flex items-center justify-center gap-2">
@@ -261,35 +259,35 @@
 
             <!-- Scoring Legend -->
             <div class="max-w-5xl mx-auto glass rounded-3xl p-5 sm:p-6">
-                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                <h3 class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
                     <i class="fa-solid fa-trophy text-neon-gold"></i> Система баллов и модификаторов скорости
                 </h3>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
                     <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/30 text-center">
-                        <div class="text-xs font-bold text-amber-300 uppercase">Менее 2.5 сек</div>
+                        <div class="text-xs font-bold text-amber-300 uppercase">0.0 – 2.5 сек</div>
                         <div class="font-display font-black text-xl text-amber-400 my-0.5">×3.0</div>
                         <div class="text-[11px] text-amber-200/80">С ПЕРВОЙ НОТЫ!</div>
                     </div>
                     <div class="rounded-2xl p-3 bg-pink-500/10 border border-pink-500/30 text-center">
-                        <div class="text-xs font-bold text-pink-300 uppercase">2.5 – 5.0 сек</div>
+                        <div class="text-xs font-bold text-pink-300 uppercase">2.5 – 6.0 сек</div>
                         <div class="font-display font-black text-xl text-pink-400 my-0.5">×2.0</div>
                         <div class="text-[11px] text-pink-200/80">Молниеносно</div>
                     </div>
                     <div class="rounded-2xl p-3 bg-cyan-500/10 border border-cyan-500/30 text-center">
-                        <div class="text-xs font-bold text-cyan-300 uppercase">5.0 – 10.0 сек</div>
+                        <div class="text-xs font-bold text-cyan-300 uppercase">6.0 – 12.0 сек</div>
                         <div class="font-display font-black text-xl text-cyan-400 my-0.5">×1.5</div>
                         <div class="text-[11px] text-cyan-200/80">Быстро</div>
                     </div>
                     <div class="rounded-2xl p-3 bg-purple-500/10 border border-purple-500/30 text-center">
-                        <div class="text-xs font-bold text-purple-300 uppercase">Более 10.0 сек</div>
+                        <div class="text-xs font-bold text-purple-300 uppercase">12.0+ сек</div>
                         <div class="font-display font-black text-xl text-purple-300 my-0.5">×1.0</div>
-                        <div class="text-[11px] text-purple-200/80">Уверенно</div>
+                        <div class="text-[11px] text-purple-200/80">Стандарт</div>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-300">
-                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">🎵 Только название: <b class="text-white">+100</b></span>
-                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">🎤 Только исполнитель: <b class="text-white">+100</b></span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">🔥 И название, и исполнитель: <b class="text-emerald-200">+250 (Бонус!)</b></span>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-300">
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">🎵 Название: <b class="text-white">100 × мод.</b></span>
+                    <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">🎤 Исполнитель: <b class="text-white">100 × мод.</b></span>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">🔥 Оба ответа: <b class="text-emerald-200">250 × мод. (до 750!)</b></span>
                 </div>
             </div>
         </section>
@@ -310,17 +308,16 @@
                 <div class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Код комнаты</label>
-                        <input id="joinRoomInput" type="text" maxlength="4" placeholder="1234"
+                        <input id="joinRoomInput" type="text" maxlength="4" placeholder="4829"
                             class="w-full px-4 py-3.5 rounded-2xl bg-stage-950/80 border border-white/15 focus:border-neon-cyan focus:outline-none text-center font-mono text-2xl font-black tracking-[0.4em] text-neon-cyan uppercase">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ваше имя</label>
-                        <input id="joinNameInput" type="text" maxlength="20" placeholder="Например, Анна"
+                        <input id="joinNameInput" type="text" maxlength="20" placeholder="Например, Максим"
                             class="w-full px-4 py-3.5 rounded-2xl bg-stage-950/80 border border-white/15 focus:border-neon-cyan focus:outline-none text-white font-semibold">
                     </div>
 
-                    <!-- Team Selector (populated dynamically if room is in team mode) -->
                     <div id="joinTeamWrapper" class="hidden">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Выберите команду</label>
                         <div id="joinTeamList" class="grid grid-cols-2 gap-2"></div>
@@ -346,36 +343,38 @@
                 
                 <!-- Left Column: Room Code, QR & Players/Teams -->
                 <div class="lg:col-span-5 space-y-5">
-                    <!-- Room Connection Card (Hidden in Local Mode) -->
-                    <div id="lobbyRoomCard" class="glass-strong rounded-3xl p-6 border border-neon-purple/30 text-center space-y-4">
-                        <div class="text-xs font-bold uppercase tracking-widest text-purple-300">Подключайтесь с телефонов</div>
+                    <div id="lobbyRoomCard" class="glass-strong rounded-3xl p-6 border border-neon-purple/35 text-center space-y-4">
+                        <div id="lobbyConnBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Онлайн-комната активна (Wi-Fi / Интернет)
+                        </div>
                         <div id="lobbyRoomCode" class="font-mono font-black text-5xl sm:text-6xl tracking-[0.2em] text-white drop-shadow-[0_0_15px_rgba(168,85,247,0.6)]">
                             ----
                         </div>
-                        <div id="qrcode" class="flex justify-center py-2"></div>
-                        <div class="flex gap-2 justify-center">
+                        <div id="qrcode" class="flex justify-center py-1"></div>
+                        <div class="flex flex-wrap gap-2 justify-center">
                             <button onclick="app.copyRoomLink()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold text-white transition flex items-center gap-2">
                                 <i class="fa-solid fa-link text-neon-cyan"></i> Копировать ссылку
                             </button>
                         </div>
                     </div>
 
-                    <!-- Mode & Players / Teams Card -->
+                    <!-- Mode & Players -->
                     <div class="glass rounded-3xl p-5 space-y-4">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
                                 <i class="fa-solid fa-users text-neon-cyan"></i> Участники
                             </h3>
                             <div class="flex bg-stage-950/80 p-1 rounded-xl border border-white/10 text-xs font-bold">
-                                <button id="modeBtnFFA" onclick="app.setGameMode('ffa')" class="px-3 py-1.5 rounded-lg bg-neon-purple text-white transition">Каждый за себя</button>
+                                <button id="modeBtnFFA" onclick="app.setGameMode('ffa')" class="px-3 py-1.5 rounded-lg bg-neon-purple text-white transition">Личный</button>
                                 <button id="modeBtnTeams" onclick="app.setGameMode('teams')" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Команды</button>
                             </div>
                         </div>
 
-                        <!-- Team Management (visible in Team Mode) -->
+                        <!-- Teams Config -->
                         <div id="lobbyTeamsConfig" class="hidden space-y-3 pt-2 border-t border-white/10">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs text-slate-400 font-semibold">Команды (от 2 до 4):</span>
+                                <span class="text-xs text-slate-400 font-semibold">Команды (2–4):</span>
                                 <div class="flex gap-1.5">
                                     <button onclick="app.changeTeamCount(-1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">-</button>
                                     <button onclick="app.changeTeamCount(1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
@@ -384,47 +383,47 @@
                             <div id="lobbyTeamsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                         </div>
 
-                        <!-- Local Mode Quick Add Player -->
-                        <div id="localAddPlayerBox" class="hidden flex gap-2">
-                            <input id="localPlayerNameInput" type="text" maxlength="18" placeholder="Имя игрока..."
+                        <!-- Quick Add Player (always available in Local mode, optional in Host) -->
+                        <div id="localAddPlayerBox" class="flex gap-2">
+                            <input id="localPlayerNameInput" type="text" maxlength="18" placeholder="Добавить игрока вручную..."
                                 class="flex-1 px-3 py-2 rounded-xl bg-stage-950/80 border border-white/15 text-sm text-white focus:border-neon-cyan focus:outline-none">
-                            <button onclick="app.addLocalPlayer()" class="px-4 py-2 rounded-xl bg-neon-cyan text-stage-950 font-bold text-sm hover:brightness-110 transition">
-                                + Добавить
+                            <button onclick="app.addLocalPlayer()" class="px-3.5 py-2 rounded-xl bg-neon-cyan text-stage-950 font-bold text-sm hover:brightness-110 transition">
+                                +
                             </button>
                         </div>
 
-                        <!-- Connected Players List -->
                         <div id="lobbyPlayersList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
                             <div class="text-center py-6 text-slate-500 text-sm">Ожидание подключения игроков...</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Music Filters, Profanity Filter & Custom Playlist -->
+                <!-- Right Column: Catalog, Spotify API & Custom Playlist -->
                 <div class="lg:col-span-7 space-y-5">
-                    <div class="glass rounded-3xl p-6 space-y-5">
-                        <!-- Tabs: Catalog vs Custom Playlist -->
-                        <div class="flex gap-2 border-b border-white/10 pb-3">
-                            <button id="tabCatalogBtn" onclick="app.switchSetupTab('catalog')" class="px-4 py-2 rounded-xl bg-neon-purple/20 border border-neon-purple/50 text-white font-bold text-sm transition">
-                                <i class="fa-solid fa-compact-disc mr-1.5 text-neon-purple"></i> Каталог и Фильтры
+                    <div class="glass rounded-3xl p-5 sm:p-6 space-y-5">
+                        <!-- 3 Tabs -->
+                        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+                            <button id="tabCatalogBtn" onclick="app.switchSetupTab('catalog')" class="px-3.5 py-2 rounded-xl bg-neon-purple/20 border border-neon-purple/50 text-white font-bold text-xs sm:text-sm transition">
+                                <i class="fa-solid fa-compact-disc mr-1 text-neon-purple"></i> Русские хиты (140+)
                             </button>
-                            <button id="tabCustomBtn" onclick="app.switchSetupTab('custom')" class="px-4 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-sm transition">
-                                <i class="fa-brands fa-spotify mr-1.5 text-emerald-400"></i> Свой плейлист (Spotify / Яндекс / MP3)
+                            <button id="tabSpotifyBtn" onclick="app.switchSetupTab('spotify')" class="px-3.5 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-xs sm:text-sm transition">
+                                <i class="fa-brands fa-spotify mr-1 text-neon-green"></i> Spotify API (Топ)
+                            </button>
+                            <button id="tabCustomBtn" onclick="app.switchSetupTab('custom')" class="px-3.5 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-xs sm:text-sm transition">
+                                <i class="fa-solid fa-list-ul mr-1 text-neon-cyan"></i> Свой список / MP3
                             </button>
                         </div>
 
-                        <!-- TAB 1: Catalog & Filters -->
+                        <!-- TAB 1: Russian Catalog & Filters -->
                         <div id="setupTabCatalog" class="space-y-5">
-                            <!-- Decades -->
                             <div>
                                 <div class="flex items-center justify-between mb-2">
-                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Десятилетия (80-е — наше время)</label>
+                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Десятилетия (80-е — 2020-е)</label>
                                     <button onclick="app.toggleAllDecades()" class="text-xs text-neon-cyan hover:underline">Выбрать все</button>
                                 </div>
                                 <div id="decadeFilters" class="flex flex-wrap gap-2"></div>
                             </div>
 
-                            <!-- Genres -->
                             <div>
                                 <div class="flex items-center justify-between mb-2">
                                     <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Жанры</label>
@@ -433,24 +432,58 @@
                                 <div id="genreFilters" class="flex flex-wrap gap-2"></div>
                             </div>
 
-                            <!-- Matching count & Dynamic iTunes Toggle -->
                             <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-stage-950/60 border border-white/10">
                                 <div class="text-sm">
-                                    В базе по фильтрам: <b id="filteredTrackCount" class="text-neon-cyan">0</b> хитов
+                                    Доступно по фильтрам: <b id="filteredTrackCount" class="text-neon-cyan">0</b> русских хитов
                                 </div>
-                                <label class="flex items-center gap-2 cursor-pointer text-xs sm:text-sm text-slate-300">
-                                    <input id="dynamicItunesToggle" type="checkbox" checked class="w-4 h-4 accent-neon-purple rounded">
-                                    <span>Подмешивать случайные хиты из iTunes API</span>
-                                </label>
+                                <div id="spotifyLoadedBadge" class="hidden text-xs font-bold text-neon-green flex items-center gap-1">
+                                    <i class="fa-brands fa-spotify"></i> +<span id="spotifyLoadedCount">0</span> из Spotify
+                                </div>
                             </div>
                         </div>
 
-                        <!-- TAB 2: Custom Playlist (Spotify / Yandex / MP3) -->
+                        <!-- TAB 2: Spotify Web API Integration -->
+                        <div id="setupTabSpotify" class="hidden space-y-4">
+                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200 leading-relaxed">
+                                <b class="text-emerald-300"><i class="fa-brands fa-spotify mr-1"></i> Как получить ключи Spotify (бесплатно за 1 минуту):</b><br>
+                                1. Откройте <a href="https://developer.spotify.com/dashboard" target="_blank" class="underline text-white">Spotify Developer Dashboard</a> и нажмите <b>Create App</b>.<br>
+                                2. Скопируйте <b>Client ID</b> и <b>Client Secret</b> (или готовый OAuth Token) ниже.<br>
+                                3. Мы загрузим самые популярные русские треки по рейтингу прослушиваний (<b>popularity 0–100</b>), а если у Spotify нет превью — автоматически подхватим аудио через iTunes/Deezer!
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Spotify Client ID</label>
+                                    <input id="spClientId" type="text" placeholder="Вставьте Client ID..."
+                                        class="w-full px-3 py-2.5 rounded-xl bg-stage-950/80 border border-white/15 text-xs text-white focus:border-neon-green focus:outline-none font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Spotify Client Secret</label>
+                                    <input id="spClientSecret" type="password" placeholder="Вставьте Client Secret..."
+                                        class="w-full px-3 py-2.5 rounded-xl bg-stage-950/80 border border-white/15 text-xs text-white focus:border-neon-green focus:outline-none font-mono">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Или готовый Access Token (опционально)</label>
+                                <input id="spAccessToken" type="password" placeholder="BQD..."
+                                    class="w-full px-3 py-2.5 rounded-xl bg-stage-950/80 border border-white/15 text-xs text-white focus:border-neon-green focus:outline-none font-mono">
+                            </div>
+
+                            <button id="btnFetchSpotify" onclick="app.fetchSpotifyTopRussian()"
+                                class="w-full py-3 rounded-2xl bg-neon-green hover:brightness-110 text-stage-950 font-display font-black text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-spotify text-lg"></i> Подключить Spotify и загрузить топ-хиты
+                            </button>
+
+                            <div id="spotifyTracksPreview" class="hidden max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+                        </div>
+
+                        <!-- TAB 3: Custom Playlist / MP3 -->
                         <div id="setupTabCustom" class="hidden space-y-4">
                             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Скопируйте названия треков из <b>Spotify</b> или <b>Яндекс Музыки</b> в формате <code class="px-1.5 py-0.5 rounded bg-white/10 text-neon-cyan">Исполнитель - Название</code> (по одному на строку). Приложение само найдёт аудио-превью!
+                                Вставьте список треков из <b>Яндекс Музыки</b> или <b>Spotify</b> в формате <code class="px-1.5 py-0.5 rounded bg-white/10 text-neon-cyan">Исполнитель - Название</code> (по одному на строку):
                             </p>
-                            <textarea id="customPlaylistText" rows="5" placeholder="Queen - Bohemian Rhapsody&#10;Кино - Группа крови&#10;The Weeknd - Blinding Lights&#10;Zivert - Life"
+                            <textarea id="customPlaylistText" rows="5" placeholder="Элджей - Минимал&#10;Big Baby Tape - Gimme The Loot&#10;Кино - Группа крови&#10;ANNA ASTI - Царица"
                                 class="w-full p-3.5 rounded-2xl bg-stage-950/80 border border-white/15 text-sm text-white focus:border-neon-cyan focus:outline-none font-mono"></textarea>
                             
                             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -463,36 +496,40 @@
                             </div>
                         </div>
 
-                        <!-- General Game Settings -->
+                        <!-- Profanity Filter & Game Settings -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                            <!-- Profanity Filter -->
-                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
-                                <div>
+                            <!-- Profanity Filter Box -->
+                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
                                     <div class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-shield-halved"></i> Фильтр мата
+                                        <i class="fa-solid fa-shield-halved"></i> Фильтр мата (18+ → Clean)
                                     </div>
-                                    <div class="text-[11px] text-emerald-200/70">Clean-версии + программный мьют</div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input id="profanityFilterToggle" type="checkbox" checked onchange="app.updateFilterBadge()" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                    </label>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input id="profanityFilterToggle" type="checkbox" checked onchange="app.updateFilterBadge()" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                                </label>
+                                <select id="profanityModeSelect" onchange="app.updateFilteredCount()" class="w-full bg-stage-950/90 border border-emerald-500/30 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-emerald-200">
+                                    <option value="automute">Clean-версия + авто-мьют 18+ сегментов</option>
+                                    <option value="strict">Строгий: полностью исключить 18+ треки</option>
+                                </select>
                             </div>
 
                             <!-- Rounds & Penalty -->
                             <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-400">Раундов</label>
-                                    <select id="roundsSelect" class="mt-1 bg-stage-950 border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                    <select id="roundsSelect" class="mt-1 bg-stage-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white">
                                         <option value="5">5 треков</option>
                                         <option value="10" selected>10 треков</option>
                                         <option value="15">15 треков</option>
                                         <option value="20">20 треков</option>
+                                        <option value="30">30 треков</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-400">Штраф за ошибку</label>
-                                    <select id="penaltySelect" class="mt-1 bg-stage-950 border border-white/15 rounded-lg px-2.5 py-1 text-sm font-bold text-white">
+                                    <label class="block text-xs font-bold text-slate-400">Штраф</label>
+                                    <select id="penaltySelect" class="mt-1 bg-stage-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white">
                                         <option value="0">0 баллов</option>
                                         <option value="-50" selected>-50 баллов</option>
                                     </select>
@@ -516,38 +553,36 @@
         <section id="view-stage" class="hidden space-y-6 animate-pop">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Main Stage (Left 8 cols) -->
+                <!-- Main Stage (8 cols) -->
                 <div class="lg:col-span-8 space-y-5">
-                    <!-- Stage Top Info -->
-                    <div class="glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
+                    <!-- Stage Top Bar -->
+                    <div class="glass rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span id="stageRoundBadge" class="px-3.5 py-1.5 rounded-xl bg-neon-purple/20 border border-neon-purple/40 font-display font-bold text-sm text-purple-200">
                                 Раунд 1 / 10
                             </span>
                             <span id="stageTrackTag" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
                                 Жанр • Десятилетие
                             </span>
+                            <span id="stagePopularityBadge" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold">
+                                🔥 95/100
+                            </span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button id="manualMuteBtn" onmousedown="app.setManualMute(true)" onmouseup="app.setManualMute(false)" onmouseleave="app.setManualMute(false)" ontouchstart="app.setManualMute(true)" ontouchend="app.setManualMute(false)"
-                                class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs font-bold transition select-none flex items-center gap-1.5">
-                                <i class="fa-solid fa-volume-xmark"></i> Пик / Мьют (Пробел)
-                            </button>
-                        </div>
+                        <button id="manualMuteBtn" onmousedown="app.setManualMute(true)" onmouseup="app.setManualMute(false)" onmouseleave="app.setManualMute(false)" ontouchstart="app.setManualMute(true)" ontouchend="app.setManualMute(false)"
+                            class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-200 text-xs font-bold transition select-none flex items-center gap-1.5">
+                            <i class="fa-solid fa-volume-xmark"></i> Пик / Мьют (Пробел)
+                        </button>
                     </div>
 
-                    <!-- Visualizer & Track Reveal Card -->
+                    <!-- Visualizer & Track Card -->
                     <div class="glass-strong rounded-3xl p-5 sm:p-7 border border-white/15 relative overflow-hidden">
-                        <!-- Mute Indicator Overlay -->
                         <div id="muteAlertOverlay" class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-rose-600 text-white font-display font-black text-xs tracking-wider shadow-lg shadow-rose-600/50 animate-pulse-fast">
                             🔇 МАТ ЗАГЛУШЕН
                         </div>
 
-                        <!-- Top Row: Mystery / Revealed Track + Live Timer -->
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-5 mb-5">
-                            <!-- Album Art & Title (Hidden until revealed) -->
                             <div class="flex items-center gap-4 w-full sm:w-auto">
-                                <div id="stageCoverBox" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-stage-700 to-stage-900 border border-white/15 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-stage-700 to-stage-900 border border-white/15 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
                                     <i id="stageMysteryIcon" class="fa-solid fa-question text-3xl text-neon-purple animate-pulse"></i>
                                     <img id="stageCoverImg" src="" alt="Cover" class="hidden w-full h-full object-cover">
                                 </div>
@@ -558,7 +593,6 @@
                                 </div>
                             </div>
 
-                            <!-- Live Timer & Speed Multiplier -->
                             <div class="text-center sm:text-right shrink-0">
                                 <div id="stageTimer" class="font-mono font-black text-4xl sm:text-5xl text-white tracking-tight">0.00 <span class="text-xl text-slate-400">с</span></div>
                                 <div id="stageMultiplierBadge" class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider gold-shine text-stage-950">
@@ -567,34 +601,32 @@
                             </div>
                         </div>
 
-                        <!-- Live Canvas Audio Visualizer -->
                         <div class="w-full h-36 sm:h-44 rounded-2xl bg-stage-950/90 border border-white/10 overflow-hidden relative mb-5">
                             <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
                         </div>
 
-                        <!-- Playback Controls -->
                         <div class="flex flex-wrap items-center justify-center gap-3">
                             <button id="btnPlayPause" onclick="app.togglePlayPause()"
                                 class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neon-purple to-neon-cyan hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-neon-purple/30 transition active:scale-95 flex items-center gap-2">
                                 <i class="fa-solid fa-play"></i> Запустить трек
                             </button>
-                            <button id="btnReveal" onclick="app.revealTrack()"
+                            <button onclick="app.revealTrack()"
                                 class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition flex items-center gap-2">
                                 <i class="fa-solid fa-eye"></i> Показать ответ
                             </button>
-                            <button id="btnNextRound" onclick="app.nextRound()"
+                            <button onclick="app.nextRound()"
                                 class="px-5 py-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-200 font-bold text-sm transition flex items-center gap-2">
                                 Следующий трек <i class="fa-solid fa-forward-step"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- BUZZER VERDICT PANEL (Appears when a player buzzes!) -->
+                    <!-- BUZZER VERDICT PANEL -->
                     <div id="stageBuzzerPanel" class="hidden glass-strong rounded-3xl p-6 border-2 border-neon-gold shadow-2xl shadow-amber-500/20 space-y-5 animate-pop">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <div class="text-xs font-bold uppercase tracking-widest text-amber-300">Кнопка нажата!</div>
-                                <div id="buzzerPlayerName" class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Анна</div>
+                                <div id="buzzerPlayerName" class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Игрок</div>
                             </div>
                             <div class="text-right">
                                 <div id="buzzerTimeDisplay" class="font-mono font-black text-2xl text-neon-cyan">1.48 сек</div>
@@ -602,13 +634,11 @@
                             </div>
                         </div>
 
-                        <!-- Player's Typed Answer (if submitted from phone) -->
                         <div id="buzzerTypedAnswerBox" class="hidden p-3.5 rounded-2xl bg-white/5 border border-white/15">
                             <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Ответ с телефона игрока:</div>
                             <div id="buzzerTypedAnswerText" class="text-base font-bold text-neon-cyan"></div>
                         </div>
 
-                        <!-- Host Verdict Buttons -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                             <button onclick="app.awardPoints('title')" class="py-3 px-3 rounded-2xl bg-blue-600/80 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition active:scale-95">
                                 🎵 Только название<br><span id="ptsTitlePreview" class="text-blue-200 font-mono">+300</span>
@@ -629,7 +659,7 @@
                     <div id="localBuzzersPanel" class="hidden glass rounded-3xl p-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300">
-                                <i class="fa-solid fa-hand-pointer text-neon-pink mr-1.5"></i> Кнопки игроков (клавиши 1–4)
+                                <i class="fa-solid fa-hand-pointer text-neon-pink mr-1.5"></i> Кнопки игроков (клавиши 1–8)
                             </h3>
                             <span class="text-xs text-slate-400">Нажмите во время звучания трека</span>
                         </div>
@@ -637,7 +667,7 @@
                     </div>
                 </div>
 
-                <!-- Right Sidebar: Live Leaderboard (4 cols) -->
+                <!-- Right Sidebar: Leaderboard (4 cols) -->
                 <div class="lg:col-span-4 space-y-5">
                     <div class="glass rounded-3xl p-5 space-y-4">
                         <div class="flex items-center justify-between">
@@ -655,10 +685,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 5: PLAYER CONTROLLER (MOBILE BUZZER)                 -->
+        <!-- VIEW 5: PLAYER CONTROLLER (MOBILE)                        -->
         <!-- ========================================================= -->
         <section id="view-player" class="hidden max-w-md mx-auto space-y-5 animate-pop">
-            <!-- Player Status Header -->
             <div class="glass rounded-3xl p-4 flex items-center justify-between">
                 <div>
                     <div id="playerCtrlName" class="font-display font-bold text-lg text-white">Игрок</div>
@@ -670,13 +699,12 @@
                 </div>
             </div>
 
-            <!-- Round Status Banner -->
             <div id="playerStatusBanner" class="glass-strong rounded-3xl p-4 text-center border border-white/15">
                 <div id="playerStatusText" class="font-display font-bold text-base text-slate-200">Ожидание начала трека...</div>
                 <div id="playerStatusSub" class="text-xs text-slate-400 mt-1">Приготовьтесь нажать кнопку!</div>
+                <div id="playerTimerDisplay" class="mt-2 font-mono font-black text-lg text-neon-cyan">0.00 с</div>
             </div>
 
-            <!-- HUGE BUZZER BUTTON -->
             <div class="flex justify-center py-4">
                 <button id="playerBuzzerBtn" onclick="app.playerPressBuzzer()" disabled
                     class="buzzer-btn w-64 h-64 sm:w-72 sm:h-72 rounded-full flex flex-col items-center justify-center text-white border-4 border-rose-300/30">
@@ -686,10 +714,9 @@
                 </button>
             </div>
 
-            <!-- Quick Answer Input (Shown when THIS player won the buzz) -->
             <div id="playerAnswerBox" class="hidden glass-strong rounded-3xl p-5 border border-neon-gold/50 space-y-3 animate-pop">
                 <div class="text-xs font-bold uppercase tracking-wider text-amber-300">
-                    Вы нажали первым! Назовите ответ ведущему или напишите здесь:
+                    Вы нажали первым! Назовите ответ или напишите ведущему:
                 </div>
                 <input id="playerAnswerInput" type="text" placeholder="Исполнитель — Название песни"
                     class="w-full px-4 py-3 rounded-2xl bg-stage-950/90 border border-white/20 text-white text-sm focus:border-neon-gold focus:outline-none">
@@ -698,7 +725,6 @@
                 </button>
             </div>
 
-            <!-- Mini Leaderboard -->
             <div class="glass rounded-3xl p-4 space-y-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Топ игроков</div>
                 <div id="playerMiniLeaderboard" class="space-y-2"></div>
@@ -706,10 +732,9 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 6: VICTORY / FINAL PODIUM                            -->
+        <!-- VIEW 6: VICTORY PODIUM                                    -->
         <!-- ========================================================= -->
         <section id="view-victory" class="hidden max-w-3xl mx-auto text-center space-y-6 animate-pop relative">
-            <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
             <div class="glass-strong rounded-3xl p-8 border border-neon-gold/40 shadow-2xl space-y-6 relative z-10">
                 <div class="w-20 h-20 mx-auto rounded-3xl gold-shine flex items-center justify-center text-4xl text-stage-950 shadow-xl">
                     <i class="fa-solid fa-crown"></i>
@@ -735,7 +760,7 @@
     </main>
 
     <!-- ========================================================= -->
-    <!-- APPLICATION LOGIC (ES MODULE + FIREBASE + WEB AUDIO)      -->
+    <!-- APPLICATION LOGIC (FIREBASE + BROADCAST + SPOTIFY + AUDIO)-->
     <!-- ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -743,164 +768,262 @@
         import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // 1. FIREBASE INITIALIZATION (STRICT RULES: AUTH FIRST, STRICT PATHS)
+        // 1. FIREBASE + BROADCASTCHANNEL HYBRID TRANSPORT
         // =========================================================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'music-quiz-default';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'music-quiz-ru';
         let db = null;
         let auth = null;
         let currentUser = null;
-        let firebaseReady = false;
+        let transportMode = 'init'; // 'firebase' | 'broadcast'
+        let firebaseInitPromise = null;
 
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    console.warn("Firebase config not provided. Running in local-capable mode.");
-                    return false;
+        function updateConnectionUI() {
+            const pill = document.getElementById('connStatusPill');
+            const lobbyBadge = document.getElementById('lobbyConnBadge');
+            if (transportMode === 'firebase') {
+                if (pill) pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300">Онлайн-комната активна (Wi-Fi / Интернет)</span>';
+                if (lobbyBadge) {
+                    lobbyBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold';
+                    lobbyBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Онлайн-комната активна (Wi-Fi / Интернет)';
                 }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const fbApp = initializeApp(firebaseConfig);
-                db = getFirestore(fbApp);
-                auth = getAuth(fbApp);
-
-                // RULE 3: Auth Before Queries
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+            } else if (transportMode === 'broadcast') {
+                if (pill) pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-cyan-400"></span><span class="text-cyan-300">Комната активна (Вкладки браузера)</span>';
+                if (lobbyBadge) {
+                    lobbyBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-bold';
+                    lobbyBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> Комната активна (Вкладки этого браузера)';
                 }
-                currentUser = auth.currentUser;
-                firebaseReady = true;
-                return true;
-            } catch (err) {
-                console.error("Firebase init error:", err);
-                return false;
             }
         }
 
-        // Strict Path Helper (RULE 1)
+        function ensureFirebase() {
+            if (firebaseInitPromise) return firebaseInitPromise;
+            firebaseInitPromise = (async () => {
+                try {
+                    if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                        transportMode = 'broadcast';
+                        updateConnectionUI();
+                        return false;
+                    }
+                    const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                    if (!cfg || !cfg.apiKey) {
+                        transportMode = 'broadcast';
+                        updateConnectionUI();
+                        return false;
+                    }
+                    const fbApp = initializeApp(cfg);
+                    db = getFirestore(fbApp);
+                    auth = getAuth(fbApp);
+
+                    // RULE 3: Auth Before Queries
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    transportMode = 'firebase';
+                    updateConnectionUI();
+                    return true;
+                } catch (err) {
+                    console.warn("Firebase fallback to BroadcastChannel:", err);
+                    transportMode = 'broadcast';
+                    updateConnectionUI();
+                    return false;
+                }
+            })();
+            return firebaseInitPromise;
+        }
+
+        // Strict Path (RULE 1)
         function getRoomDocRef(roomCode) {
             return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
         }
 
         // =========================================================================
-        // 2. CURATED DATABASE OF 90+ ICONIC TRACKS (1980s - 2020s)
+        // 2. 140+ EXCLUSIVELY RUSSIAN & CIS HITS (1980s - 2020s)
         // =========================================================================
         const DECADES = ['1980s', '1990s', '2000s', '2010s', '2020s'];
         const DECADE_LABELS = { '1980s': '80-е', '1990s': '90-е', '2000s': '2000-е', '2010s': '2010-е', '2020s': '2020-е' };
 
-        const GENRES = ['pop', 'rock', 'hiphop', 'electronic', 'russian', 'soundtrack'];
+        const GENRES = ['pop', 'rock', 'rap', 'dance', 'indie', 'retro'];
         const GENRE_LABELS = {
-            'pop': 'Поп', 'rock': 'Рок', 'hiphop': 'Хип-Хоп / Рэп',
-            'electronic': 'Электроника / Диско', 'russian': 'Русские хиты', 'soundtrack': 'Саундтреки / Кино'
+            'pop': 'Поп',
+            'rock': 'Рок',
+            'rap': 'Рэп / Хип-хоп',
+            'dance': 'Танцевальная / Клубная',
+            'indie': 'Инди / Альтернатива',
+            'retro': 'Ретро / Шансон'
         };
 
-        const TRACK_CATALOG = [
-            // 1980s
-            { artist: "Michael Jackson", title: "Billie Jean", decade: "1980s", genre: "pop" },
-            { artist: "a-ha", title: "Take On Me", decade: "1980s", genre: "pop" },
-            { artist: "Madonna", title: "Like a Virgin", decade: "1980s", genre: "pop" },
-            { artist: "Whitney Houston", title: "I Wanna Dance with Somebody", decade: "1980s", genre: "pop" },
-            { artist: "George Michael", title: "Careless Whisper", decade: "1980s", genre: "pop" },
-            { artist: "Queen", title: "Another One Bites the Dust", decade: "1980s", genre: "rock" },
-            { artist: "AC/DC", title: "Back In Black", decade: "1980s", genre: "rock" },
-            { artist: "Bon Jovi", title: "Livin' on a Prayer", decade: "1980s", genre: "rock" },
-            { artist: "Guns N' Roses", title: "Sweet Child O' Mine", decade: "1980s", genre: "rock" },
-            { artist: "Modern Talking", title: "Cheri Cheri Lady", decade: "1980s", genre: "electronic" },
-            { artist: "Depeche Mode", title: "Enjoy the Silence", decade: "1980s", genre: "electronic" },
-            { artist: "Eurythmics", title: "Sweet Dreams", decade: "1980s", genre: "electronic" },
-            { artist: "Кино", title: "Группа крови", decade: "1980s", genre: "russian" },
-            { artist: "Кино", title: "Звезда по имени Солнце", decade: "1980s", genre: "russian" },
-            { artist: "Ласковый май", title: "Белые розы", decade: "1980s", genre: "russian" },
-            { artist: "Мираж", title: "Музыка нас связала", decade: "1980s", genre: "russian" },
-            { artist: "Survivor", title: "Eye of the Tiger", decade: "1980s", genre: "soundtrack" },
-            { artist: "Ray Parker Jr.", title: "Ghostbusters", decade: "1980s", genre: "soundtrack" },
+        const RUSSIAN_CATALOG = [
+            // ==================== 1980-е ====================
+            { artist: "Ласковый май", title: "Белые розы", decade: "1980s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "Ласковый май", title: "Седая ночь", decade: "1980s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "Мираж", title: "Музыка нас связала", decade: "1980s", genre: "dance", popularity: 93, explicit: false },
+            { artist: "Мираж", title: "Наступает ночь", decade: "1980s", genre: "dance", popularity: 88, explicit: false },
+            { artist: "Кино", title: "Перемен", decade: "1980s", genre: "rock", popularity: 95, explicit: false },
+            { artist: "Кино", title: "Восьмиклассница", decade: "1980s", genre: "rock", popularity: 91, explicit: false },
+            { artist: "Юрий Антонов", title: "Летящей походкой", decade: "1980s", genre: "retro", popularity: 90, explicit: false },
+            { artist: "Юрий Антонов", title: "Мечта сбывается", decade: "1980s", genre: "retro", popularity: 89, explicit: false },
+            { artist: "Алла Пугачёва", title: "Миллион алых роз", decade: "1980s", genre: "retro", popularity: 94, explicit: false },
+            { artist: "София Ротару", title: "Лаванда", decade: "1980s", genre: "retro", popularity: 89, explicit: false },
+            { artist: "Игорь Скляр", title: "Комарово", decade: "1980s", genre: "retro", popularity: 91, explicit: false },
+            { artist: "Земляне", title: "Трава у дома", decade: "1980s", genre: "rock", popularity: 92, explicit: false },
+            { artist: "Машина времени", title: "Поворот", decade: "1980s", genre: "rock", popularity: 90, explicit: false },
+            { artist: "Браво", title: "Жёлтые ботинки", decade: "1980s", genre: "rock", popularity: 87, explicit: false },
+            { artist: "Александр Серов", title: "Я люблю тебя до слёз", decade: "1980s", genre: "retro", popularity: 90, explicit: false },
+            { artist: "Игорь Корнелюк", title: "Билет на балет", decade: "1980s", genre: "pop", popularity: 86, explicit: false },
+            { artist: "Форум", title: "Белая ночь", decade: "1980s", genre: "dance", popularity: 88, explicit: false },
+            { artist: "Владимир Кузьмин", title: "Симона", decade: "1980s", genre: "rock", popularity: 87, explicit: false },
+            { artist: "Секрет", title: "Привет", decade: "1980s", genre: "rock", popularity: 88, explicit: false },
+            { artist: "Виктор Салтыков", title: "Улетели листья", decade: "1980s", genre: "pop", popularity: 85, explicit: false },
+            { artist: "Михаил Шуфутинский", title: "3 сентября", decade: "1980s", genre: "retro", popularity: 97, explicit: false },
 
-            // 1990s
-            { artist: "Britney Spears", title: "...Baby One More Time", decade: "1990s", genre: "pop" },
-            { artist: "Backstreet Boys", title: "I Want It That Way", decade: "1990s", genre: "pop" },
-            { artist: "Spice Girls", title: "Wannabe", decade: "1990s", genre: "pop" },
-            { artist: "Ace of Base", title: "All That She Wants", decade: "1990s", genre: "pop" },
-            { artist: "Nirvana", title: "Smells Like Teen Spirit", decade: "1990s", genre: "rock" },
-            { artist: "Metallica", title: "Nothing Else Matters", decade: "1990s", genre: "rock" },
-            { artist: "Red Hot Chili Peppers", title: "Californication", decade: "1990s", genre: "rock" },
-            { artist: "Oasis", title: "Wonderwall", decade: "1990s", genre: "rock" },
-            { artist: "Coolio", title: "Gangsta's Paradise", decade: "1990s", genre: "hiphop" },
-            { artist: "Dr. Dre", title: "Still D.R.E.", decade: "1990s", genre: "hiphop", explicit: true, muteIntervals: [[6.2, 7.0], [18.5, 19.3]] },
-            { artist: "2Pac", title: "California Love", decade: "1990s", genre: "hiphop" },
-            { artist: "The Prodigy", title: "Breathe", decade: "1990s", genre: "electronic" },
-            { artist: "Haddaway", title: "What Is Love", decade: "1990s", genre: "electronic" },
-            { artist: "Eiffel 65", title: "Blue (Da Ba Dee)", decade: "1990s", genre: "electronic" },
-            { artist: "Руки Вверх!", title: "Крошка моя", decade: "1990s", genre: "russian" },
-            { artist: "Руки Вверх!", title: "18 мне уже", decade: "1990s", genre: "russian" },
-            { artist: "Иванушки International", title: "Тополиный пух", decade: "1990s", genre: "russian" },
-            { artist: "Мумий Тролль", title: "Владивосток 2000", decade: "1990s", genre: "russian" },
-            { artist: "Celine Dion", title: "My Heart Will Go On", decade: "1990s", genre: "soundtrack" },
-            { artist: "Whitney Houston", title: "I Will Always Love You", decade: "1990s", genre: "soundtrack" },
+            // ==================== 1990-е ====================
+            { artist: "Кино", title: "Группа крови", decade: "1990s", genre: "rock", popularity: 98, explicit: false },
+            { artist: "Кино", title: "Звезда по имени Солнце", decade: "1990s", genre: "rock", popularity: 97, explicit: false },
+            { artist: "Кино", title: "Пачка сигарет", decade: "1990s", genre: "rock", popularity: 96, explicit: false },
+            { artist: "ДДТ", title: "Что такое осень", decade: "1990s", genre: "rock", popularity: 94, explicit: false },
+            { artist: "Сектор Газа", title: "Туман", decade: "1990s", genre: "rock", popularity: 93, explicit: true, muteIntervals: [[12.5, 13.3]] },
+            { artist: "Сектор Газа", title: "Лирика", decade: "1990s", genre: "rock", popularity: 94, explicit: true, muteIntervals: [[16.0, 16.8]] },
+            { artist: "Наутилус Помпилиус", title: "Прогулки по воде", decade: "1990s", genre: "rock", popularity: 91, explicit: false },
+            { artist: "Наутилус Помпилиус", title: "Скованные одной цепью", decade: "1990s", genre: "rock", popularity: 90, explicit: false },
+            { artist: "Агата Кристи", title: "Как на войне", decade: "1990s", genre: "rock", popularity: 92, explicit: false },
+            { artist: "Ария", title: "Беспечный ангел", decade: "1990s", genre: "rock", popularity: 93, explicit: false },
+            { artist: "Чайф", title: "Аргентина — Ямайка 5:0", decade: "1990s", genre: "rock", popularity: 90, explicit: false },
+            { artist: "Иванушки International", title: "Тополиный пух", decade: "1990s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Иванушки International", title: "Тучи", decade: "1990s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "Кар-Мэн", title: "Лондон, гудбай", decade: "1990s", genre: "dance", popularity: 89, explicit: false },
+            { artist: "Технология", title: "Нажми на кнопку", decade: "1990s", genre: "dance", popularity: 88, explicit: false },
+            { artist: "Комбинация", title: "Бухгалтер", decade: "1990s", genre: "pop", popularity: 91, explicit: false },
+            { artist: "Комбинация", title: "American Boy", decade: "1990s", genre: "pop", popularity: 90, explicit: false },
+            { artist: "Демо", title: "Солнышко", decade: "1990s", genre: "dance", popularity: 93, explicit: false },
+            { artist: "Вирус", title: "Ты меня не ищи", decade: "1990s", genre: "dance", popularity: 94, explicit: false },
+            { artist: "Валерий Меладзе", title: "Самба белого мотылька", decade: "1990s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "Шура", title: "Твори добро", decade: "1990s", genre: "pop", popularity: 89, explicit: false },
+            { artist: "Натали", title: "Ветер с моря дул", decade: "1990s", genre: "pop", popularity: 90, explicit: false },
+            { artist: "Акула", title: "Кислотный DJ", decade: "1990s", genre: "dance", popularity: 91, explicit: false },
+            { artist: "Руки Вверх!", title: "Студент", decade: "1990s", genre: "dance", popularity: 93, explicit: false },
+            { artist: "Татьяна Буланова", title: "Ясный мой свет", decade: "1990s", genre: "retro", popularity: 90, explicit: false },
+            { artist: "Михаил Круг", title: "Владимирский централ", decade: "1990s", genre: "retro", popularity: 95, explicit: false },
 
-            // 2000s
-            { artist: "Rihanna", title: "Umbrella", decade: "2000s", genre: "pop" },
-            { artist: "Lady Gaga", title: "Bad Romance", decade: "2000s", genre: "pop" },
-            { artist: "Shakira", title: "Hips Don't Lie", decade: "2000s", genre: "pop" },
-            { artist: "Beyonce", title: "Crazy in Love", decade: "2000s", genre: "pop" },
-            { artist: "Linkin Park", title: "In the End", decade: "2000s", genre: "rock" },
-            { artist: "Linkin Park", title: "Numb", decade: "2000s", genre: "rock" },
-            { artist: "Evanescence", title: "Bring Me to Life", decade: "2000s", genre: "rock" },
-            { artist: "Rammstein", title: "Sonne", decade: "2000s", genre: "rock" },
-            { artist: "Eminem", title: "Lose Yourself", decade: "2000s", genre: "hiphop", explicit: true, muteIntervals: [[11.0, 11.8], [22.4, 23.1]] },
-            { artist: "Eminem", title: "Without Me", decade: "2000s", genre: "hiphop", explicit: true, muteIntervals: [[8.1, 8.8]] },
-            { artist: "50 Cent", title: "In Da Club", decade: "2000s", genre: "hiphop", explicit: true, muteIntervals: [[14.2, 15.0]] },
-            { artist: "Daft Punk", title: "One More Time", decade: "2000s", genre: "electronic" },
-            { artist: "David Guetta", title: "When Love Takes Over", decade: "2000s", genre: "electronic" },
-            { artist: "МакSим", title: "Знаешь ли ты", decade: "2000s", genre: "russian" },
-            { artist: "Звери", title: "Районы-кварталы", decade: "2000s", genre: "russian" },
-            { artist: "Земфира", title: "Искала", decade: "2000s", genre: "russian" },
-            { artist: "Дима Билан", title: "Believe", decade: "2000s", genre: "russian" },
-            { artist: "ВИА Гра", title: "Бриллианты", decade: "2000s", genre: "russian" },
-            { artist: "Smash Mouth", title: "All Star", decade: "2000s", genre: "soundtrack" },
-            { artist: "Hans Zimmer", title: "He's a Pirate", decade: "2000s", genre: "soundtrack" },
+            // ==================== 2000-е ====================
+            { artist: "t.A.T.u.", title: "Нас не догонят", decade: "2000s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "Руки Вверх!", title: "18 мне уже", decade: "2000s", genre: "dance", popularity: 97, explicit: false },
+            { artist: "Руки Вверх!", title: "Крошка моя", decade: "2000s", genre: "dance", popularity: 96, explicit: false },
+            { artist: "Земфира", title: "Искала", decade: "2000s", genre: "rock", popularity: 94, explicit: false },
+            { artist: "Земфира", title: "Хочешь?", decade: "2000s", genre: "rock", popularity: 93, explicit: false },
+            { artist: "Би-2", title: "Полковнику никто не пишет", decade: "2000s", genre: "rock", popularity: 95, explicit: false },
+            { artist: "Сплин", title: "Выхода нет", decade: "2000s", genre: "rock", popularity: 96, explicit: false },
+            { artist: "Сплин", title: "Моё сердце", decade: "2000s", genre: "rock", popularity: 94, explicit: false },
+            { artist: "Звери", title: "Районы-кварталы", decade: "2000s", genre: "rock", popularity: 97, explicit: false },
+            { artist: "Звери", title: "До скорой встречи", decade: "2000s", genre: "rock", popularity: 95, explicit: false },
+            { artist: "МакSим", title: "Знаешь ли ты", decade: "2000s", genre: "pop", popularity: 98, explicit: false },
+            { artist: "МакSим", title: "Трудный возраст", decade: "2000s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Дима Билан", title: "Невозможное возможно", decade: "2000s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "ВИА Гра", title: "Попытка №5", decade: "2000s", genre: "pop", popularity: 93, explicit: false },
+            { artist: "Дискотека Авария", title: "Новогодняя", decade: "2000s", genre: "dance", popularity: 94, explicit: false },
+            { artist: "Ленинград", title: "WWW", decade: "2000s", genre: "rock", popularity: 92, explicit: true, muteIntervals: [[8.5, 9.2], [19.0, 19.8]] },
+            { artist: "Король и Шут", title: "Кукла колдуна", decade: "2000s", genre: "rock", popularity: 98, explicit: false },
+            { artist: "Король и Шут", title: "Лесник", decade: "2000s", genre: "rock", popularity: 97, explicit: false },
+            { artist: "Мумий Тролль", title: "Владивосток 2000", decade: "2000s", genre: "rock", popularity: 95, explicit: false },
+            { artist: "Бьянка", title: "Были танцы", decade: "2000s", genre: "dance", popularity: 90, explicit: false },
+            { artist: "Отпетые мошенники", title: "Люби меня, люби", decade: "2000s", genre: "pop", popularity: 93, explicit: false },
+            { artist: "Город 312", title: "Останусь", decade: "2000s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "Гости из будущего", title: "Беги от меня", decade: "2000s", genre: "dance", popularity: 91, explicit: false },
+            { artist: "Hi-Fi", title: "Седьмой лепесток", decade: "2000s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "Винтаж", title: "Плохая девочка", decade: "2000s", genre: "dance", popularity: 91, explicit: false },
+            { artist: "SEREBRO", title: "Мама Люба", decade: "2000s", genre: "dance", popularity: 92, explicit: false },
+            { artist: "Quest Pistols", title: "Я устал", decade: "2000s", genre: "pop", popularity: 90, explicit: false },
+            { artist: "Каста", title: "Вокруг шум", decade: "2000s", genre: "rap", popularity: 91, explicit: false },
+            { artist: "Guf", title: "Ice Baby", decade: "2000s", genre: "rap", popularity: 90, explicit: true, muteIntervals: [[10.2, 11.0]] },
+            { artist: "Фактор-2", title: "Красавица", decade: "2000s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "Краски", title: "Он не знает ничего", decade: "2000s", genre: "dance", popularity: 91, explicit: false },
 
-            // 2010s
-            { artist: "Adele", title: "Rolling in the Deep", decade: "2010s", genre: "pop" },
-            { artist: "Bruno Mars", title: "Uptown Funk", decade: "2010s", genre: "pop" },
-            { artist: "Ed Sheeran", title: "Shape of You", decade: "2010s", genre: "pop" },
-            { artist: "Luis Fonsi", title: "Despacito", decade: "2010s", genre: "pop" },
-            { artist: "Billie Eilish", title: "bad guy", decade: "2010s", genre: "pop" },
-            { artist: "Imagine Dragons", title: "Believer", decade: "2010s", genre: "rock" },
-            { artist: "Imagine Dragons", title: "Radioactive", decade: "2010s", genre: "rock" },
-            { artist: "Arctic Monkeys", title: "Do I Wanna Know?", decade: "2010s", genre: "rock" },
-            { artist: "Drake", title: "God's Plan", decade: "2010s", genre: "hiphop", explicit: true, muteIntervals: [[10.5, 11.2]] },
-            { artist: "Post Malone", title: "Rockstar", decade: "2010s", genre: "hiphop", explicit: true, muteIntervals: [[7.4, 8.1], [19.2, 20.0]] },
-            { artist: "Daft Punk", title: "Get Lucky", decade: "2010s", genre: "electronic" },
-            { artist: "Avicii", title: "Wake Me Up", decade: "2010s", genre: "electronic" },
-            { artist: "Calvin Harris", title: "Summer", decade: "2010s", genre: "electronic" },
-            { artist: "Баста", title: "Сансара", decade: "2010s", genre: "russian" },
-            { artist: "Zivert", title: "Life", decade: "2010s", genre: "russian" },
-            { artist: "Miyagi & Эндшпиль", title: "I Got Love", decade: "2010s", genre: "russian" },
-            { artist: "Егор Крид", title: "Самая самая", decade: "2010s", genre: "russian" },
-            { artist: "Скриптонит", title: "Это любовь", decade: "2010s", genre: "russian", explicit: true, muteIntervals: [[12.0, 12.8]] },
-            { artist: "Idina Menzel", title: "Let It Go", decade: "2010s", genre: "soundtrack" },
-            { artist: "Lady Gaga", title: "Shallow", decade: "2010s", genre: "soundtrack" },
+            // ==================== 2010-е ====================
+            { artist: "Элджей & Feduk", title: "Розовое вино", decade: "2010s", genre: "rap", popularity: 98, explicit: true, muteIntervals: [[9.4, 10.1]] },
+            { artist: "Элджей", title: "Минимал", decade: "2010s", genre: "rap", popularity: 95, explicit: true, muteIntervals: [[11.0, 11.7]] },
+            { artist: "Элджей", title: "360°", decade: "2010s", genre: "rap", popularity: 93, explicit: true, muteIntervals: [[7.5, 8.2]] },
+            { artist: "Элджей", title: "Рваные джинсы", decade: "2010s", genre: "rap", popularity: 92, explicit: true, muteIntervals: [[13.0, 13.7]] },
+            { artist: "Big Baby Tape", title: "Gimme The Loot", decade: "2010s", genre: "rap", popularity: 96, explicit: true, muteIntervals: [[6.2, 7.0], [18.4, 19.2]] },
+            { artist: "Miyagi & Эндшпиль", title: "I Got Love", decade: "2010s", genre: "rap", popularity: 98, explicit: false },
+            { artist: "Скриптонит", title: "Это любовь", decade: "2010s", genre: "rap", popularity: 96, explicit: true, muteIntervals: [[12.0, 12.8]] },
+            { artist: "Скриптонит", title: "Вечеринка", decade: "2010s", genre: "rap", popularity: 94, explicit: true, muteIntervals: [[8.0, 8.8]] },
+            { artist: "Макс Корж", title: "Малый повзрослел", decade: "2010s", genre: "rap", popularity: 96, explicit: false },
+            { artist: "Макс Корж", title: "Жить в кайф", decade: "2010s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "Макс Корж", title: "Малиновый закат", decade: "2010s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "Баста", title: "Сансара", decade: "2010s", genre: "rap", popularity: 96, explicit: false },
+            { artist: "Баста", title: "Выпускной (Медлячок)", decade: "2010s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "Oxxxymiron", title: "Город под подошвой", decade: "2010s", genre: "rap", popularity: 94, explicit: true, muteIntervals: [[14.5, 15.2]] },
+            { artist: "PHARAOH", title: "Дико, например", decade: "2010s", genre: "rap", popularity: 93, explicit: true, muteIntervals: [[5.8, 6.6], [17.1, 17.9]] },
+            { artist: "PHARAOH", title: "Black Siemens", decade: "2010s", genre: "rap", popularity: 92, explicit: true, muteIntervals: [[10.0, 10.8]] },
+            { artist: "kizaru", title: "Дежавю", decade: "2010s", genre: "rap", popularity: 95, explicit: true, muteIntervals: [[7.2, 8.0]] },
+            { artist: "Zivert", title: "Life", decade: "2010s", genre: "pop", popularity: 97, explicit: false },
+            { artist: "Zivert", title: "Beverly Hills", decade: "2010s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Artik & Asti", title: "Грустный дэнс", decade: "2010s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "JONY", title: "Комета", decade: "2010s", genre: "pop", popularity: 97, explicit: false },
+            { artist: "HammAli & Navai", title: "Прятки", decade: "2010s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "HammAli & Navai", title: "Пустите меня на танцпол", decade: "2010s", genre: "dance", popularity: 94, explicit: false },
+            { artist: "Тима Белорусских", title: "Мокрые кроссы", decade: "2010s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "Тима Белорусских", title: "Незабудка", decade: "2010s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "NILETTO", title: "Любимка", decade: "2010s", genre: "dance", popularity: 96, explicit: false },
+            { artist: "Монеточка", title: "Каждый раз", decade: "2010s", genre: "indie", popularity: 93, explicit: false },
+            { artist: "Cream Soda", title: "Никаких больше вечеринок", decade: "2010s", genre: "dance", popularity: 93, explicit: false },
+            { artist: "Грибы", title: "Тает лёд", decade: "2010s", genre: "dance", popularity: 97, explicit: false },
+            { artist: "Время и Стекло", title: "Имя 505", decade: "2010s", genre: "dance", popularity: 95, explicit: false },
+            { artist: "Little Big", title: "Skibidi", decade: "2010s", genre: "dance", popularity: 94, explicit: false },
+            { artist: "Jah Khalib", title: "Лейла", decade: "2010s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "Jah Khalib", title: "Медина", decade: "2010s", genre: "rap", popularity: 94, explicit: false },
+            { artist: "Егор Крид", title: "Самая самая", decade: "2010s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Мот", title: "Капкан", decade: "2010s", genre: "pop", popularity: 93, explicit: false },
+            { artist: "Полина Гагарина", title: "Кукушка", decade: "2010s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "Полина Гагарина", title: "Спектакль окончен", decade: "2010s", genre: "pop", popularity: 93, explicit: false },
+            { artist: "Ёлка", title: "Прованс", decade: "2010s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Иван Дорн", title: "Стыцамен", decade: "2010s", genre: "dance", popularity: 93, explicit: false },
+            { artist: "Потап и Настя", title: "Чумачечая весна", decade: "2010s", genre: "pop", popularity: 92, explicit: false },
+            { artist: "Markul & Oxxxymiron", title: "Fata Morgana", decade: "2010s", genre: "rap", popularity: 93, explicit: true, muteIntervals: [[9.5, 10.3]] },
+            { artist: "T-Fest", title: "Улети", decade: "2010s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "GONE.Fludd", title: "Мамбл", decade: "2010s", genre: "rap", popularity: 93, explicit: true, muteIntervals: [[11.2, 11.9]] },
+            { artist: "GONE.Fludd", title: "Кубик льда", decade: "2010s", genre: "rap", popularity: 94, explicit: false },
+            { artist: "L'One", title: "Все танцуют локтями", decade: "2010s", genre: "rap", popularity: 92, explicit: false },
+            { artist: "Нервы", title: "Кофе мой друг", decade: "2010s", genre: "indie", popularity: 94, explicit: false },
+            { artist: "Ленинград", title: "Экспонат", decade: "2010s", genre: "rock", popularity: 96, explicit: true, muteIntervals: [[13.5, 14.3]] },
 
-            // 2020s
-            { artist: "The Weeknd", title: "Blinding Lights", decade: "2020s", genre: "pop" },
-            { artist: "Dua Lipa", title: "Levitating", decade: "2020s", genre: "pop" },
-            { artist: "Miley Cyrus", title: "Flowers", decade: "2020s", genre: "pop" },
-            { artist: "Harry Styles", title: "As It Was", decade: "2020s", genre: "pop" },
-            { artist: "Sabrina Carpenter", title: "Espresso", decade: "2020s", genre: "pop" },
-            { artist: "Maneskin", title: "Beggin'", decade: "2020s", genre: "rock" },
-            { artist: "Maneskin", title: "I Wanna Be Your Slave", decade: "2020s", genre: "rock" },
-            { artist: "Kendrick Lamar", title: "Not Like Us", decade: "2020s", genre: "hiphop", explicit: true, muteIntervals: [[5.5, 6.2], [15.0, 15.8]] },
-            { artist: "Doja Cat", title: "Paint The Town Red", decade: "2020s", genre: "hiphop", explicit: true, muteIntervals: [[9.0, 9.7]] },
-            { artist: "David Guetta", title: "I'm Good (Blue)", decade: "2020s", genre: "electronic" },
-            { artist: "ANNA ASTI", title: "По барам", decade: "2020s", genre: "russian" },
-            { artist: "Instasamka", title: "За деньги да", decade: "2020s", genre: "russian", explicit: true, muteIntervals: [[8.2, 9.0], [17.5, 18.3]] },
-            { artist: "MACAN", title: "ASPHALT 8", decade: "2020s", genre: "russian" },
-            { artist: "Баста", title: "На заре", decade: "2020s", genre: "russian" },
-            { artist: "Billie Eilish", title: "What Was I Made For?", decade: "2020s", genre: "soundtrack" },
-            { artist: "Ryan Gosling", title: "I'm Just Ken", decade: "2020s", genre: "soundtrack" }
+            // ==================== 2020-е ====================
+            { artist: "MORGENSHTERN & Элджей", title: "Cadillac", decade: "2020s", genre: "rap", popularity: 97, explicit: true, muteIntervals: [[6.0, 6.8], [16.5, 17.3]] },
+            { artist: "Big Baby Tape & kizaru", title: "Bandana", decade: "2020s", genre: "rap", popularity: 97, explicit: true, muteIntervals: [[7.8, 8.6], [19.0, 19.8]] },
+            { artist: "Big Baby Tape & kizaru", title: "99 Problems", decade: "2020s", genre: "rap", popularity: 96, explicit: true, muteIntervals: [[9.0, 9.8]] },
+            { artist: "Big Baby Tape & kizaru", title: "Million", decade: "2020s", genre: "rap", popularity: 95, explicit: true, muteIntervals: [[11.5, 12.3]] },
+            { artist: "Big Baby Tape & Aarne", title: "Supersonic", decade: "2020s", genre: "rap", popularity: 94, explicit: true, muteIntervals: [[8.2, 9.0]] },
+            { artist: "Miyagi & Andy Panda", title: "Minor", decade: "2020s", genre: "rap", popularity: 98, explicit: false },
+            { artist: "Miyagi & Andy Panda", title: "Колибри", decade: "2020s", genre: "rap", popularity: 95, explicit: false },
+            { artist: "Скриптонит", title: "Положение", decade: "2020s", genre: "rap", popularity: 96, explicit: true, muteIntervals: [[10.5, 11.2]] },
+            { artist: "MACAN", title: "ASPHALT 8", decade: "2020s", genre: "rap", popularity: 98, explicit: false },
+            { artist: "MACAN", title: "Останься образом", decade: "2020s", genre: "rap", popularity: 96, explicit: false },
+            { artist: "ANNA ASTI", title: "По барам", decade: "2020s", genre: "pop", popularity: 97, explicit: false },
+            { artist: "ANNA ASTI", title: "Царица", decade: "2020s", genre: "pop", popularity: 99, explicit: false },
+            { artist: "Artik & Asti", title: "Девочка танцуй", decade: "2020s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "Клава Кока", title: "Покинула чат", decade: "2020s", genre: "pop", popularity: 95, explicit: false },
+            { artist: "Клава Кока & NILETTO", title: "Краш", decade: "2020s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "Люся Чеботина", title: "Солнце Монако", decade: "2020s", genre: "pop", popularity: 97, explicit: false },
+            { artist: "INSTASAMKA", title: "За деньги да", decade: "2020s", genre: "dance", popularity: 98, explicit: true, muteIntervals: [[8.2, 9.0], [17.5, 18.3]] },
+            { artist: "INSTASAMKA", title: "Отключаю телефон", decade: "2020s", genre: "dance", popularity: 95, explicit: true, muteIntervals: [[10.0, 10.7]] },
+            { artist: "XOLIDAYBOY", title: "Моя хулиганка", decade: "2020s", genre: "rock", popularity: 96, explicit: false },
+            { artist: "XOLIDAYBOY", title: "Пожары", decade: "2020s", genre: "rock", popularity: 97, explicit: false },
+            { artist: "Три дня дождя", title: "Отпускай", decade: "2020s", genre: "indie", popularity: 96, explicit: false },
+            { artist: "Три дня дождя", title: "Перезаряжай", decade: "2020s", genre: "indie", popularity: 94, explicit: false },
+            { artist: "Cream Soda & Хлеб", title: "Плачу на техно", decade: "2020s", genre: "dance", popularity: 96, explicit: false },
+            { artist: "Ramil'", title: "Сияй", decade: "2020s", genre: "pop", popularity: 96, explicit: false },
+            { artist: "GAYAZOV$ BROTHER$", title: "Малиновая Лада", decade: "2020s", genre: "dance", popularity: 98, explicit: false },
+            { artist: "GAYAZOV$ BROTHER$", title: "Увезите меня на Дип-хаус", decade: "2020s", genre: "dance", popularity: 95, explicit: false },
+            { artist: "Dabro", title: "Юность", decade: "2020s", genre: "pop", popularity: 97, explicit: false },
+            { artist: "Егор Крид", title: "Девочка с картинки", decade: "2020s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "Мари Краймбрери", title: "Океан", decade: "2020s", genre: "pop", popularity: 94, explicit: false },
+            { artist: "FRIENDLY THUG 52 NGG", title: "Lost Angeles", decade: "2020s", genre: "rap", popularity: 94, explicit: true, muteIntervals: [[12.2, 13.0]] },
+            { artist: "BUSHIDO ZHO", title: "Vodila", decade: "2020s", genre: "rap", popularity: 95, explicit: true, muteIntervals: [[7.0, 7.8]] },
+            { artist: "SLAVA MARLOW", title: "Снова я напиваюсь", decade: "2020s", genre: "rap", popularity: 96, explicit: false }
         ];
 
-        // Profanity dictionary (RU / EN) for text censoring
         const PROFANITY_REGEX = /\b(fuck|fucking|shit|bitch|asshole|dick|cunt|motherfucker|nigga|whore|slut|бля|блять|блядь|сука|хуй|хуя|пизда|пиздец|ебать|ебал|ебаный|нахуй|пидор|гандон)\w*/gi;
 
         function censorText(text, enabled) {
@@ -909,7 +1032,7 @@
         }
 
         // =========================================================================
-        // 3. WEB AUDIO API ENGINE (SYNTH SFX + VISUALIZER + PROFANITY MUTE)
+        // 3. WEB AUDIO API ENGINE (PROFANITY FILTER + SYNTH SFX + VISUALIZER)
         // =========================================================================
         class AudioEngine {
             constructor() {
@@ -917,11 +1040,11 @@
                 this.audioEl = document.getElementById('quizAudio');
                 this.sourceNode = null;
                 this.gainNode = null;
+                this.filterNode = null;
                 this.analyser = null;
                 this.isConnected = false;
                 this.manualMuted = false;
                 this.autoMuted = false;
-                this.animFrame = null;
             }
 
             init() {
@@ -929,22 +1052,26 @@
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     this.ctx = new AudioCtx();
                 }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+
                 if (!this.isConnected) {
                     try {
                         this.sourceNode = this.ctx.createMediaElementSource(this.audioEl);
+                        this.filterNode = this.ctx.createBiquadFilter();
+                        this.filterNode.type = 'lowpass';
+                        this.filterNode.frequency.value = 20000;
+
                         this.gainNode = this.ctx.createGain();
                         this.analyser = this.ctx.createAnalyser();
                         this.analyser.fftSize = 128;
 
-                        this.sourceNode.connect(this.gainNode);
+                        this.sourceNode.connect(this.filterNode);
+                        this.filterNode.connect(this.gainNode);
                         this.gainNode.connect(this.analyser);
                         this.analyser.connect(this.ctx.destination);
                         this.isConnected = true;
                     } catch (e) {
-                        console.warn("Web Audio connect fallback:", e);
+                        console.warn("Web Audio fallback:", e);
                     }
                 }
             }
@@ -956,13 +1083,17 @@
 
                 if (this.gainNode && this.ctx) {
                     const now = this.ctx.currentTime;
-                    this.gainNode.gain.setTargetAtTime(shouldMute ? 0.0 : 1.0, now, 0.015);
+                    this.gainNode.gain.setTargetAtTime(shouldMute ? 0.0001 : 1.0, now, 0.015);
+                    if (this.filterNode) {
+                        this.filterNode.frequency.setTargetAtTime(shouldMute ? 300 : 20000, now, 0.015);
+                    }
                 } else {
                     this.audioEl.muted = shouldMute;
                 }
             }
 
             setManualMute(muted) {
+                if (muted && !this.manualMuted) this.playTone(950, 0.12, 'sine', 0.08, 0); // Soft censor beep
                 this.manualMuted = muted;
                 this.applyMuteState();
             }
@@ -974,8 +1105,7 @@
                 }
             }
 
-            // Synthesized Sound Effects (no external audio files)
-            playTone(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            playTone(freq, duration, type = 'sine', vol = 0.22, delay = 0) {
                 try {
                     this.init();
                     const now = this.ctx.currentTime + delay;
@@ -993,12 +1123,11 @@
             }
 
             sfxBuzzer() {
-                this.playTone(523.25, 0.12, 'triangle', 0.3, 0);
-                this.playTone(659.25, 0.2, 'triangle', 0.3, 0.08);
+                this.playTone(523.25, 0.12, 'triangle', 0.28, 0);
+                this.playTone(659.25, 0.2, 'triangle', 0.28, 0.08);
             }
 
             sfxFirstNote() {
-                // Golden fanfare
                 this.playTone(523.25, 0.15, 'triangle', 0.25, 0);
                 this.playTone(659.25, 0.15, 'triangle', 0.25, 0.1);
                 this.playTone(783.99, 0.15, 'triangle', 0.25, 0.2);
@@ -1011,8 +1140,8 @@
             }
 
             sfxWrong() {
-                this.playTone(220, 0.2, 'sawtooth', 0.2, 0);
-                this.playTone(165, 0.35, 'sawtooth', 0.2, 0.15);
+                this.playTone(220, 0.2, 'sawtooth', 0.18, 0);
+                this.playTone(165, 0.35, 'sawtooth', 0.18, 0.15);
             }
 
             sfxVictory() {
@@ -1023,7 +1152,104 @@
         }
 
         // =========================================================================
-        // 4. MAIN APPLICATION CONTROLLER
+        // 4. MULTI-SOURCE AUDIO RESOLVER (iTunes KZ/RU/US + Deezer JSONP)
+        // =========================================================================
+        const audioPreviewCache = new Map();
+
+        function searchDeezerJSONP(query) {
+            return new Promise((resolve) => {
+                const cbName = 'dz_cb_' + Math.random().toString(36).slice(2, 10);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve(null);
+                }, 4000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve(data && data.data ? data.data : null);
+                };
+
+                script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=5&output=jsonp&callback=${cbName}`;
+                script.onerror = () => { cleanup(); resolve(null); };
+                document.head.appendChild(script);
+            });
+        }
+
+        async function resolveAudioPreview(track, preferClean) {
+            if (track.previewUrl) return track;
+            const cacheKey = `${track.artist}|${track.title}|${preferClean}`;
+            if (audioPreviewCache.has(cacheKey)) {
+                return { ...track, ...audioPreviewCache.get(cacheKey) };
+            }
+
+            const query = `${track.artist} ${track.title}`.trim();
+
+            // 1. Try iTunes Search API across KZ -> RU -> US
+            for (const country of ['KZ', 'RU', 'US']) {
+                try {
+                    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&country=${country}&media=music&entity=song&limit=6`);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (data.results && data.results.length > 0) {
+                        let chosen = null;
+                        if (preferClean) {
+                            chosen = data.results.find(r => r.previewUrl && r.trackExplicitness !== 'explicit');
+                        }
+                        if (!chosen) chosen = data.results.find(r => r.previewUrl);
+
+                        if (chosen) {
+                            const resolved = {
+                                previewUrl: chosen.previewUrl,
+                                cover: track.cover || (chosen.artworkUrl100 ? chosen.artworkUrl100.replace('100x100', '300x300') : ''),
+                                isExplicit: chosen.trackExplicitness === 'explicit' || !!track.explicit,
+                                cleanSource: chosen.trackExplicitness !== 'explicit',
+                                artist: track.artist || chosen.artistName,
+                                title: track.title || chosen.trackName
+                            };
+                            audioPreviewCache.set(cacheKey, resolved);
+                            return { ...track, ...resolved };
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Fallback: Deezer JSONP API
+            try {
+                const dzResults = await searchDeezerJSONP(query);
+                if (dzResults && dzResults.length > 0) {
+                    let chosen = null;
+                    if (preferClean) {
+                        chosen = dzResults.find(r => r.preview && !r.explicit_lyrics);
+                    }
+                    if (!chosen) chosen = dzResults.find(r => r.preview);
+
+                    if (chosen) {
+                        const resolved = {
+                            previewUrl: chosen.preview,
+                            cover: track.cover || (chosen.album && chosen.album.cover_medium ? chosen.album.cover_medium : ''),
+                            isExplicit: !!chosen.explicit_lyrics || !!track.explicit,
+                            cleanSource: !chosen.explicit_lyrics,
+                            artist: track.artist || (chosen.artist ? chosen.artist.name : ''),
+                            title: track.title || chosen.title
+                        };
+                        audioPreviewCache.set(cacheKey, resolved);
+                        return { ...track, ...resolved };
+                    }
+                }
+            } catch (e) {}
+
+            return null;
+        }
+
+        // =========================================================================
+        // 5. MAIN APPLICATION CONTROLLER
         // =========================================================================
         const TEAM_COLORS = [
             { name: 'Команда Неон', hex: '#a855f7', bg: 'bg-purple-500/20', border: 'border-purple-500/50', text: 'text-purple-300' },
@@ -1032,38 +1258,100 @@
             { name: 'Команда Золото', hex: '#f59e0b', bg: 'bg-amber-500/20', border: 'border-amber-500/50', text: 'text-amber-300' }
         ];
 
+        // =========================================================================
+        // 5.1 CENTRALIZED ROUND TIMER CONTROLLER (NO LEAKS, EXACT PAUSE/RESET)
+        // =========================================================================
+        class RoundTimer {
+            constructor(onTick) {
+                this.onTick = onTick;
+                this.rafId = null;
+                this.accumulatedMs = 0;
+                this.lastTickStart = null;
+                this.isRunning = false;
+            }
+
+            _cancelLoop() {
+                if (this.rafId !== null) {
+                    cancelAnimationFrame(this.rafId);
+                    this.rafId = null;
+                }
+            }
+
+            start() {
+                if (this.isRunning) return;
+                this._cancelLoop();
+                this.isRunning = true;
+                this.lastTickStart = performance.now();
+
+                const tick = (now) => {
+                    if (!this.isRunning) return;
+                    const totalMs = this.accumulatedMs + (now - this.lastTickStart);
+                    if (this.onTick) this.onTick(totalMs / 1000);
+                    this.rafId = requestAnimationFrame(tick);
+                };
+                this.rafId = requestAnimationFrame(tick);
+            }
+
+            pause() {
+                if (this.isRunning && this.lastTickStart !== null) {
+                    this.accumulatedMs += performance.now() - this.lastTickStart;
+                }
+                this.isRunning = false;
+                this.lastTickStart = null;
+                this._cancelLoop();
+                if (this.onTick) this.onTick(this.accumulatedMs / 1000);
+                return this.getElapsedSec();
+            }
+
+            reset() {
+                this.isRunning = false;
+                this.accumulatedMs = 0;
+                this.lastTickStart = null;
+                this._cancelLoop();
+                if (this.onTick) this.onTick(0);
+            }
+
+            getElapsedSec() {
+                const currentMs = this.isRunning && this.lastTickStart !== null
+                    ? this.accumulatedMs + (performance.now() - this.lastTickStart)
+                    : this.accumulatedMs;
+                return Number((currentMs / 1000).toFixed(2));
+            }
+        }
+
         class MusicQuizApp {
             constructor() {
                 this.audio = new AudioEngine();
                 this.role = null; // 'host' | 'player' | 'local'
                 this.roomCode = null;
                 this.unsubscribeRoom = null;
+                this.bc = null; // BroadcastChannel fallback
                 this.playerId = null;
 
-                // Game Setup State
                 this.setupTab = 'catalog';
                 this.selectedDecades = new Set(DECADES);
                 this.selectedGenres = new Set(GENRES);
+                this.spotifyTracks = [];
                 this.localMp3Tracks = [];
 
-                // Active Room State (synced with Firebase or held in memory for local mode)
                 this.roomState = this.createDefaultRoomState();
-
-                // Host Runtime State
                 this.playlist = [];
-                this.timerInterval = null;
-                this.elapsedSec = 0;
-                this.playStartPerf = 0;
                 this.isPlaying = false;
+                this.isLoadingRound = false;
                 this.visualizerReq = null;
+
+                this.timer = new RoundTimer((sec) => {
+                    this.updateTimerUI(sec);
+                    this.checkProfanityAutoMute();
+                });
 
                 this.initUI();
             }
 
             createDefaultRoomState() {
                 return {
-                    status: 'lobby', // 'lobby' | 'playing' | 'buzzed' | 'revealed' | 'finished'
-                    gameMode: 'ffa', // 'ffa' | 'teams'
+                    status: 'lobby',
+                    gameMode: 'ffa',
                     penalty: -50,
                     profanityFilter: true,
                     totalRounds: 10,
@@ -1072,11 +1360,14 @@
                         { id: 't1', name: TEAM_COLORS[0].name, colorIdx: 0 },
                         { id: 't2', name: TEAM_COLORS[1].name, colorIdx: 1 }
                     ],
-                    players: {}, // { [id]: { id, name, teamId, score, firstNoteCount } }
-                    lockedPlayers: [], // players who answered wrong this round
-                    buzz: null, // { playerId, playerName, teamName, timeSec, multiplier, multLabel, typedAnswer }
-                    currentTrackMeta: null, // { genre, decade, revealed, title, artist, cover }
-                    trackPlaying: false
+                    players: {},
+                    lockedPlayers: [],
+                    buzz: null,
+                    currentTrackMeta: null,
+                    trackPlaying: false,
+                    timerStatus: 'idle', // 'idle' | 'playing' | 'paused' | 'buzzed'
+                    timerElapsedSec: 0,
+                    playStartEpoch: 0
                 };
             }
 
@@ -1084,9 +1375,9 @@
                 this.renderFilterChips();
                 this.updateFilteredCount();
                 this.setupKeyboardShortcuts();
-                await initFirebase();
+                this.setupAudioEvents();
+                await ensureFirebase();
 
-                // Check URL param ?room=XXXX for instant QR join
                 const params = new URLSearchParams(window.location.search);
                 const roomParam = params.get('room');
                 if (roomParam && roomParam.length === 4) {
@@ -1095,18 +1386,70 @@
                 }
             }
 
+            setupAudioEvents() {
+                const el = this.audio.audioEl;
+
+                // Start timer ONLY when audio is genuinely playing, round is active, and nobody has buzzed
+                el.addEventListener('playing', () => {
+                    if (this.role === 'player') return;
+                    if (this.isLoadingRound || this.roomState.status !== 'playing' || this.roomState.buzz) {
+                        el.pause();
+                        this.timer.pause();
+                        return;
+                    }
+                    this.isPlaying = true;
+                    this.timer.start();
+                    this.roomState.trackPlaying = true;
+                    this.roomState.timerStatus = 'playing';
+                    this.roomState.timerElapsedSec = this.timer.getElapsedSec();
+                    this.roomState.playStartEpoch = Date.now() - Math.round(this.timer.getElapsedSec() * 1000);
+                    document.getElementById('btnPlayPause').innerHTML = '<i class="fa-solid fa-pause"></i> Пауза';
+                    document.getElementById('stageAudioStatus').textContent = 'Воспроизведение...';
+                    this.renderLocalBuzzers();
+                    this.syncRoomState();
+                });
+
+                // Immediately freeze timer on any pause, buffering, stall, error, or track end
+                const handleStopOrPause = (reason) => {
+                    if (this.role === 'player') return;
+                    const frozenSec = this.timer.pause();
+                    this.isPlaying = false;
+                    this.roomState.trackPlaying = false;
+                    this.roomState.timerElapsedSec = frozenSec;
+                    if (!this.isLoadingRound && this.roomState.status !== 'lobby') {
+                        this.roomState.timerStatus = this.roomState.buzz ? 'buzzed' : 'paused';
+                        if (reason === 'ended') {
+                            document.getElementById('stageAudioStatus').textContent = 'Превью завершено';
+                            document.getElementById('btnPlayPause').innerHTML = '<i class="fa-solid fa-play"></i> Запустить заново';
+                        } else if (reason === 'waiting' || reason === 'stalled') {
+                            document.getElementById('stageAudioStatus').textContent = 'Буферизация... (таймер на паузе)';
+                        } else if (reason === 'error') {
+                            document.getElementById('stageAudioStatus').textContent = 'Ошибка аудио (таймер остановлен)';
+                        } else {
+                            document.getElementById('btnPlayPause').innerHTML = '<i class="fa-solid fa-play"></i> Продолжить трек';
+                        }
+                        this.renderLocalBuzzers();
+                        this.syncRoomState();
+                    }
+                };
+
+                el.addEventListener('pause', () => handleStopOrPause('pause'));
+                el.addEventListener('waiting', () => handleStopOrPause('waiting'));
+                el.addEventListener('stalled', () => handleStopOrPause('stalled'));
+                el.addEventListener('ended', () => handleStopOrPause('ended'));
+                el.addEventListener('error', () => handleStopOrPause('error'));
+            }
+
             setupKeyboardShortcuts() {
                 window.addEventListener('keydown', (e) => {
                     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
                     if (document.getElementById('view-stage').classList.contains('hidden')) return;
 
-                    // Spacebar = Manual Profanity Mute (Hold)
                     if (e.code === 'Space') {
                         e.preventDefault();
                         this.setManualMute(true);
                     }
-                    // Keys 1-4 for Local Mode buzzers
-                    if (this.role === 'local' && ['1', '2', '3', '4'].includes(e.key)) {
+                    if (this.role === 'local' && ['1','2','3','4','5','6','7','8'].includes(e.key)) {
                         const idx = parseInt(e.key) - 1;
                         const pList = Object.values(this.roomState.players);
                         if (pList[idx]) this.triggerBuzz(pList[idx].id);
@@ -1114,17 +1457,15 @@
                 });
 
                 window.addEventListener('keyup', (e) => {
-                    if (e.code === 'Space') {
-                        this.setManualMute(false);
-                    }
+                    if (e.code === 'Space') this.setManualMute(false);
                 });
             }
 
             // =========================================================================
-            // NAVIGATION & TOASTS / MODALS
+            // NAVIGATION, TOASTS & MODALS
             // =========================================================================
             showView(viewId) {
-                ['view-home', 'view-join', 'view-lobby', 'view-stage', 'view-victory'].forEach(id => {
+                ['view-home', 'view-join', 'view-lobby', 'view-stage', 'view-player', 'view-victory'].forEach(id => {
                     document.getElementById(id).classList.add('hidden');
                 });
                 document.getElementById(viewId).classList.remove('hidden');
@@ -1132,9 +1473,7 @@
                 const isHome = viewId === 'view-home';
                 document.getElementById('headerHomeBtn').classList.toggle('hidden', isHome);
                 document.getElementById('headerRoomBadge').classList.toggle('hidden', isHome || !this.roomCode);
-                if (this.roomCode) {
-                    document.getElementById('headerRoomCode').textContent = this.roomCode;
-                }
+                if (this.roomCode) document.getElementById('headerRoomCode').textContent = this.roomCode;
             }
 
             toast(msg, type = 'info') {
@@ -1181,36 +1520,75 @@
             }
 
             goHome() {
-                this.stopAudioAndTimer();
+                this.stopAudioAndTimer(true);
                 if (this.unsubscribeRoom) { this.unsubscribeRoom(); this.unsubscribeRoom = null; }
+                if (this.bc) { this.bc.close(); this.bc = null; }
                 this.role = null;
                 this.roomCode = null;
                 this.showView('view-home');
             }
 
             // =========================================================================
-            // ROLE FLOWS: HOST / LOCAL / PLAYER
+            // ROOM CREATION & JOINING (GUARANTEED TO WORK)
             // =========================================================================
             async startHostFlow() {
                 this.audio.init();
-                if (!firebaseReady) {
-                    this.toast('Облачное подключение недоступно — запускаем локальный режим!', 'info');
-                    return this.startLocalFlow();
-                }
+                const btn = document.getElementById('btnCreateRoomHome');
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Создание комнаты...';
+
+                await ensureFirebase();
+
                 this.role = 'host';
                 this.roomCode = String(Math.floor(1000 + Math.random() * 9000));
                 this.roomState = this.createDefaultRoomState();
 
-                try {
-                    await setDoc(getRoomDocRef(this.roomCode), this.roomState);
-                    this.subscribeToRoom(this.roomCode);
+                if (transportMode === 'firebase') {
+                    try {
+                        await setDoc(getRoomDocRef(this.roomCode), this.roomState);
+                        this.subscribeToRoom(this.roomCode);
+                        this.openLobbyUI();
+                        this.toast(`Онлайн-комната ${this.roomCode} создана!`, 'success');
+                    } catch (e) {
+                        console.error("Firestore room create failed, falling back to BroadcastChannel:", e);
+                        transportMode = 'broadcast';
+                        updateConnectionUI();
+                        this.setupBroadcastChannel(this.roomCode);
+                        this.openLobbyUI();
+                        this.toast(`Комната ${this.roomCode} создана (режим вкладок браузера)`, 'info');
+                    }
+                } else {
+                    this.setupBroadcastChannel(this.roomCode);
                     this.openLobbyUI();
                     this.toast(`Комната ${this.roomCode} создана!`, 'success');
-                } catch (e) {
-                    console.error(e);
-                    this.toast('Ошибка создания комнаты. Переключаем в локальный режим.', 'error');
-                    this.startLocalFlow();
                 }
+
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-plus"></i> Создать комнату (Ведущий)';
+            }
+
+            setupBroadcastChannel(code) {
+                if (this.bc) this.bc.close();
+                this.bc = new BroadcastChannel('music_quiz_room_' + code);
+                this.bc.onmessage = (ev) => {
+                    const msg = ev.data;
+                    if (!msg) return;
+                    if (this.role === 'host') {
+                        if (msg.type === 'join_req') {
+                            this.roomState.players[msg.player.id] = msg.player;
+                            this.renderLobbyState();
+                            this.syncRoomState();
+                        } else if (msg.type === 'buzz_req') {
+                            this.triggerBuzz(msg.playerId);
+                        } else if (msg.type === 'typed_answer' && this.roomState.buzz) {
+                            this.roomState.buzz.typedAnswer = msg.text;
+                            this.renderHostBuzzPanel();
+                        } else if (msg.type === 'ping') {
+                            this.syncRoomState();
+                        }
+                    } else if (this.role === 'player' && msg.type === 'state') {
+                        this.roomState = msg.state;
+                        this.renderPlayerController();
+                    }
+                };
             }
 
             startLocalFlow() {
@@ -1218,25 +1596,21 @@
                 this.role = 'local';
                 this.roomCode = null;
                 this.roomState = this.createDefaultRoomState();
-                // Pre-populate 3 local players for instant testing
-                const defaults = ['Игрок 1', 'Игрок 2', 'Игрок 3'];
-                defaults.forEach((name, i) => {
+                ['Игрок 1', 'Игрок 2', 'Игрок 3'].forEach((name, i) => {
                     const id = 'loc_' + (i + 1);
-                    this.roomState.players[id] = {
-                        id, name, teamId: this.roomState.teams[i % 2].id, score: 0, firstNoteCount: 0
-                    };
+                    this.roomState.players[id] = { id, name, teamId: this.roomState.teams[i % 2].id, score: 0, firstNoteCount: 0 };
                 });
                 this.openLobbyUI();
-                this.toast('Локальный режим готов! Можно сразу начинать.', 'success');
+                this.toast('Локальный режим готов!', 'success');
             }
 
             openLobbyUI() {
                 this.showView('view-lobby');
                 const isLocal = this.role === 'local';
                 document.getElementById('lobbyRoomCard').classList.toggle('hidden', isLocal);
-                document.getElementById('localAddPlayerBox').classList.toggle('hidden', !isLocal);
 
                 if (!isLocal && this.roomCode) {
+                    updateConnectionUI();
                     document.getElementById('lobbyRoomCode').textContent = this.roomCode;
                     const qrContainer = document.getElementById('qrcode');
                     qrContainer.innerHTML = '';
@@ -1264,13 +1638,14 @@
                 this.showView('view-join');
                 const input = document.getElementById('joinRoomInput');
                 input.oninput = () => {
-                    if (input.value.trim().length === 4) this.previewRoomTeams(input.value.trim());
+                    if (input.value.trim().length === 4) this.previewRoomTeams(input.value.trim().toUpperCase());
                 };
-                if (input.value.trim().length === 4) this.previewRoomTeams(input.value.trim());
+                if (input.value.trim().length === 4) this.previewRoomTeams(input.value.trim().toUpperCase());
             }
 
             async previewRoomTeams(code) {
-                if (!firebaseReady) return;
+                await ensureFirebase();
+                if (transportMode !== 'firebase') return;
                 try {
                     const snap = await getDoc(getRoomDocRef(code));
                     const wrapper = document.getElementById('joinTeamWrapper');
@@ -1295,37 +1670,48 @@
                 const name = document.getElementById('joinNameInput').value.trim();
                 if (code.length !== 4) return this.toast('Введите 4-значный код комнаты', 'error');
                 if (!name) return this.toast('Введите ваше имя', 'error');
-                if (!firebaseReady) return this.toast('Нет подключения к серверу комнат', 'error');
 
-                try {
-                    const ref = getRoomDocRef(code);
-                    const snap = await getDoc(ref);
-                    if (!snap.exists()) return this.toast('Комната не найдена!', 'error');
+                await ensureFirebase();
+                this.role = 'player';
+                this.roomCode = code;
+                this.playerId = currentUser?.uid || ('p_' + Math.random().toString(36).slice(2, 9));
 
-                    const data = snap.data();
-                    this.role = 'player';
-                    this.roomCode = code;
-                    this.playerId = currentUser?.uid || ('p_' + Math.random().toString(36).slice(2, 9));
+                if (transportMode === 'firebase') {
+                    try {
+                        const ref = getRoomDocRef(code);
+                        const snap = await getDoc(ref);
+                        if (!snap.exists()) return this.toast('Комната не найдена!', 'error');
 
-                    const selectedTeamRadio = document.querySelector('input[name="joinTeamRadio"]:checked');
-                    const teamId = selectedTeamRadio ? selectedTeamRadio.value : (data.teams?.[0]?.id || 't1');
+                        const data = snap.data();
+                        const selectedTeamRadio = document.querySelector('input[name="joinTeamRadio"]:checked');
+                        const teamId = selectedTeamRadio ? selectedTeamRadio.value : (data.teams?.[0]?.id || 't1');
 
-                    await updateDoc(ref, {
-                        [`players.${this.playerId}`]: {
-                            id: this.playerId,
-                            name: censorText(name, data.profanityFilter),
-                            teamId,
-                            score: 0,
-                            firstNoteCount: 0
-                        }
+                        await updateDoc(ref, {
+                            [`players.${this.playerId}`]: {
+                                id: this.playerId,
+                                name: censorText(name, data.profanityFilter),
+                                teamId,
+                                score: 0,
+                                firstNoteCount: 0
+                            }
+                        });
+
+                        this.subscribeToRoom(code);
+                        this.showView('view-player');
+                        this.toast('Вы подключились к игре!', 'success');
+                    } catch (e) {
+                        console.error(e);
+                        this.toast('Не удалось войти в комнату', 'error');
+                    }
+                } else {
+                    this.setupBroadcastChannel(code);
+                    this.bc.postMessage({
+                        type: 'join_req',
+                        player: { id: this.playerId, name, teamId: 't1', score: 0, firstNoteCount: 0 }
                     });
-
-                    this.subscribeToRoom(code);
+                    this.bc.postMessage({ type: 'ping' });
                     this.showView('view-player');
-                    this.toast('Вы подключились к игре!', 'success');
-                } catch (e) {
-                    console.error(e);
-                    this.toast('Не удалось войти в комнату', 'error');
+                    this.toast('Подключено к комнате!', 'success');
                 }
             }
 
@@ -1344,8 +1730,16 @@
                             } else if (this.roomState.status === 'finished') {
                                 this.renderVictoryScreen();
                             } else {
-                                // If a player just buzzed remotely, pause music immediately!
                                 if (!prevBuzz && this.roomState.buzz) {
+                                    // Immediately freeze host timer and use exact frozen time
+                                    const exactSec = this.timer.pause();
+                                    const m = this.getMultiplierInfo(exactSec);
+                                    this.roomState.buzz.timeSec = exactSec;
+                                    this.roomState.buzz.multiplier = m.mult;
+                                    this.roomState.buzz.multLabel = m.label;
+                                    this.roomState.buzz.isFirstNote = m.isFirstNote;
+                                    this.roomState.timerStatus = 'buzzed';
+                                    this.roomState.timerElapsedSec = exactSec;
                                     this.onHostBuzzReceived(this.roomState.buzz);
                                 } else if (this.roomState.buzz && this.roomState.buzz.typedAnswer) {
                                     this.renderHostBuzzPanel();
@@ -1356,34 +1750,121 @@
                             this.renderPlayerController();
                         }
                     },
-                    (err) => {
-                        console.error("Snapshot error:", err);
-                    }
+                    (err) => console.error("Snapshot error:", err)
                 );
             }
 
             async syncRoomState() {
-                if (this.role === 'host' && firebaseReady && this.roomCode) {
-                    try {
-                        await setDoc(getRoomDocRef(this.roomCode), this.roomState);
-                    } catch (e) {
-                        console.error("Sync error:", e);
+                if (this.role === 'host' && this.roomCode) {
+                    if (transportMode === 'firebase') {
+                        try { await setDoc(getRoomDocRef(this.roomCode), this.roomState); } catch (e) {}
+                    } else if (this.bc) {
+                        this.bc.postMessage({ type: 'state', state: this.roomState });
                     }
                 }
             }
 
             // =========================================================================
-            // LOBBY & FILTERS MANAGEMENT
+            // SPOTIFY WEB API INTEGRATION
+            // =========================================================================
+            async fetchSpotifyTopRussian() {
+                const btn = document.getElementById('btnFetchSpotify');
+                const clientId = document.getElementById('spClientId').value.trim();
+                const clientSecret = document.getElementById('spClientSecret').value.trim();
+                let token = document.getElementById('spAccessToken').value.trim();
+
+                if (!token && (!clientId || !clientSecret)) {
+                    return this.toast('Введите Client ID + Client Secret или готовый Access Token!', 'error');
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Подключение к Spotify...';
+
+                try {
+                    if (!token) {
+                        const authRes = await fetch('https://accounts.spotify.com/api/token', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'Authorization': 'Basic ' + btoa(clientId + ':' + clientSecret)
+                            },
+                            body: 'grant_type=client_credentials'
+                        });
+                        const authData = await authRes.json();
+                        if (!authData.access_token) throw new Error('Неверные ключи Spotify');
+                        token = authData.access_token;
+                    }
+
+                    // Search popular Russian artists & hits
+                    const queries = ['Элджей', 'Big Baby Tape', 'MACAN', 'ANNA ASTI', 'Miyagi', 'Скриптонит', 'Zivert', 'Король и Шут', 'Кино', 'Макс Корж'];
+                    const collected = [];
+
+                    for (const q of queries) {
+                        const res = await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=track&market=KZ&limit=5`, {
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data.tracks && data.tracks.items) {
+                            data.tracks.items.forEach(item => {
+                                const year = parseInt((item.album.release_date || '2020').slice(0, 4));
+                                const dec = year < 1990 ? '1980s' : year < 2000 ? '1990s' : year < 2010 ? '2000s' : year < 2020 ? '2010s' : '2020s';
+                                collected.push({
+                                    artist: item.artists.map(a => a.name).join(', '),
+                                    title: item.name,
+                                    decade: dec,
+                                    genre: 'pop',
+                                    popularity: item.popularity || 80,
+                                    explicit: !!item.explicit,
+                                    previewUrl: item.preview_url || null,
+                                    cover: item.album.images?.[0]?.url || '',
+                                    fromSpotify: true
+                                });
+                            });
+                        }
+                    }
+
+                    // Deduplicate and sort by popularity descending
+                    const unique = [];
+                    const seen = new Set();
+                    collected.sort((a, b) => b.popularity - a.popularity).forEach(t => {
+                        const key = (t.artist + t.title).toLowerCase();
+                        if (!seen.has(key)) { seen.add(key); unique.push(t); }
+                    });
+
+                    this.spotifyTracks = unique.slice(0, 40);
+                    document.getElementById('spotifyLoadedBadge').classList.remove('hidden');
+                    document.getElementById('spotifyLoadedCount').textContent = this.spotifyTracks.length;
+
+                    const previewEl = document.getElementById('spotifyTracksPreview');
+                    previewEl.classList.remove('hidden');
+                    previewEl.innerHTML = this.spotifyTracks.slice(0, 12).map(t => `
+                        <div class="flex items-center justify-between p-2 rounded-xl bg-white/5 text-xs">
+                            <span class="truncate text-white font-semibold">${t.artist} — ${t.title}</span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold shrink-0 ml-2">🔥 ${t.popularity}/100</span>
+                        </div>
+                    `).join('');
+
+                    this.toast(`Загружено ${this.spotifyTracks.length} топ-треков из Spotify!`, 'success');
+                } catch (e) {
+                    console.error("Spotify API Error:", e);
+                    this.toast('Ошибка Spotify API: проверьте ключи или токен.', 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-brands fa-spotify text-lg"></i> Подключить Spotify и загрузить топ-хиты';
+                }
+            }
+
+            // =========================================================================
+            // LOBBY & FILTERS
             // =========================================================================
             renderFilterChips() {
-                const decContainer = document.getElementById('decadeFilters');
-                decContainer.innerHTML = DECADES.map(d => {
+                document.getElementById('decadeFilters').innerHTML = DECADES.map(d => {
                     const active = this.selectedDecades.has(d);
                     return `<button onclick="app.toggleDecade('${d}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${active ? 'bg-neon-purple text-white border-neon-purple shadow-md shadow-neon-purple/30' : 'bg-white/5 text-slate-400 border-white/10 hover:text-white'}">${DECADE_LABELS[d]}</button>`;
                 }).join('');
 
-                const genContainer = document.getElementById('genreFilters');
-                genContainer.innerHTML = GENRES.map(g => {
+                document.getElementById('genreFilters').innerHTML = GENRES.map(g => {
                     const active = this.selectedGenres.has(g);
                     return `<button onclick="app.toggleGenre('${g}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${active ? 'bg-neon-cyan text-stage-950 border-neon-cyan shadow-md shadow-neon-cyan/30' : 'bg-white/5 text-slate-400 border-white/10 hover:text-white'}">${GENRE_LABELS[g]}</button>`;
                 }).join('');
@@ -1415,24 +1896,29 @@
                 this.updateFilteredCount();
             }
 
+            getFilteredPool() {
+                const strict = document.getElementById('profanityFilterToggle').checked &&
+                               document.getElementById('profanityModeSelect').value === 'strict';
+                return RUSSIAN_CATALOG.filter(t =>
+                    this.selectedDecades.has(t.decade) &&
+                    this.selectedGenres.has(t.genre) &&
+                    (!strict || !t.explicit)
+                );
+            }
+
             updateFilteredCount() {
-                const count = TRACK_CATALOG.filter(t => this.selectedDecades.has(t.decade) && this.selectedGenres.has(t.genre)).length;
-                document.getElementById('filteredTrackCount').textContent = count;
+                document.getElementById('filteredTrackCount').textContent = this.getFilteredPool().length;
             }
 
             switchSetupTab(tab) {
                 this.setupTab = tab;
-                document.getElementById('setupTabCatalog').classList.toggle('hidden', tab !== 'catalog');
-                document.getElementById('setupTabCustom').classList.toggle('hidden', tab !== 'custom');
-
-                const btnCat = document.getElementById('tabCatalogBtn');
-                const btnCus = document.getElementById('tabCustomBtn');
-                btnCat.className = tab === 'catalog'
-                    ? 'px-4 py-2 rounded-xl bg-neon-purple/20 border border-neon-purple/50 text-white font-bold text-sm transition'
-                    : 'px-4 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-sm transition';
-                btnCus.className = tab === 'custom'
-                    ? 'px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-white font-bold text-sm transition'
-                    : 'px-4 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-sm transition';
+                ['catalog', 'spotify', 'custom'].forEach(t => {
+                    document.getElementById('setupTab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', tab !== t);
+                    const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn');
+                    btn.className = tab === t
+                        ? 'px-3.5 py-2 rounded-xl bg-neon-purple/25 border border-neon-purple/60 text-white font-bold text-xs sm:text-sm transition'
+                        : 'px-3.5 py-2 rounded-xl bg-white/5 border border-transparent text-slate-400 hover:text-white font-bold text-xs sm:text-sm transition';
+                });
             }
 
             handleLocalMp3Upload(event) {
@@ -1440,12 +1926,11 @@
                 files.forEach(file => {
                     const cleanName = file.name.replace(/\.[^/.]+$/, '');
                     const parts = cleanName.split('-');
-                    const artist = parts.length > 1 ? parts[0].trim() : 'Локальный трек';
-                    const title = parts.length > 1 ? parts.slice(1).join('-').trim() : cleanName;
                     this.localMp3Tracks.push({
-                        artist, title, decade: 'Свой', genre: 'MP3',
-                        previewUrl: URL.createObjectURL(file),
-                        cover: ''
+                        artist: parts.length > 1 ? parts[0].trim() : 'Локальный трек',
+                        title: parts.length > 1 ? parts.slice(1).join('-').trim() : cleanName,
+                        decade: 'Свой', genre: 'MP3', popularity: 90, explicit: false,
+                        previewUrl: URL.createObjectURL(file), cover: ''
                     });
                 });
                 document.getElementById('localMp3Count').textContent = `Локальных файлов: ${this.localMp3Tracks.length}`;
@@ -1455,13 +1940,14 @@
             updateFilterBadge() {
                 const on = document.getElementById('profanityFilterToggle').checked;
                 this.roomState.profanityFilter = on;
+                this.updateFilteredCount();
                 const badge = document.getElementById('headerFilterBadge');
                 badge.innerHTML = on
                     ? '<i class="fa-solid fa-shield-halved"></i><span>Фильтр мата: ВКЛ</span>'
                     : '<i class="fa-solid fa-shield-halved"></i><span>Фильтр мата: ВЫКЛ</span>';
                 badge.className = on
-                    ? 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold'
-                    : 'hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-700/40 border border-slate-600 text-slate-400 text-xs font-semibold';
+                    ? 'hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold'
+                    : 'hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-700/40 border border-slate-600 text-slate-400 text-xs font-semibold';
             }
 
             setGameMode(mode) {
@@ -1472,11 +1958,8 @@
 
             changeTeamCount(delta) {
                 const len = this.roomState.teams.length;
-                if (delta > 0 && len < 4) {
-                    this.roomState.teams.push({ id: 't' + (len + 1), name: TEAM_COLORS[len].name, colorIdx: len });
-                } else if (delta < 0 && len > 2) {
-                    this.roomState.teams.pop();
-                }
+                if (delta > 0 && len < 4) this.roomState.teams.push({ id: 't' + (len + 1), name: TEAM_COLORS[len].name, colorIdx: len });
+                else if (delta < 0 && len > 2) this.roomState.teams.pop();
                 this.renderLobbyState();
                 this.syncRoomState();
             }
@@ -1497,6 +1980,7 @@
                 this.roomState.players[id] = { id, name, teamId: this.roomState.teams[tIdx].id, score: 0, firstNoteCount: 0 };
                 input.value = '';
                 this.renderLobbyState();
+                this.syncRoomState();
             }
 
             removePlayer(id) {
@@ -1509,8 +1993,7 @@
                 const p = this.roomState.players[id];
                 if (!p) return;
                 const idx = this.roomState.teams.findIndex(t => t.id === p.teamId);
-                const next = this.roomState.teams[(idx + 1) % this.roomState.teams.length];
-                p.teamId = next.id;
+                p.teamId = this.roomState.teams[(idx + 1) % this.roomState.teams.length].id;
                 this.renderLobbyState();
                 this.syncRoomState();
             }
@@ -1561,12 +2044,11 @@
             }
 
             // =========================================================================
-            // GAME START & ITUNES SEARCH API + CLEAN VERSION FILTER
+            // GAME START & ROUND LOADING
             // =========================================================================
             async startGame() {
                 this.audio.init();
-                const players = Object.values(this.roomState.players);
-                if (players.length === 0) {
+                if (Object.keys(this.roomState.players).length === 0) {
                     return this.toast('Добавьте хотя бы одного игрока!', 'error');
                 }
 
@@ -1574,7 +2056,6 @@
                 this.roomState.penalty = parseInt(document.getElementById('penaltySelect').value);
                 this.roomState.totalRounds = parseInt(document.getElementById('roundsSelect').value);
 
-                // Build Playlist
                 let pool = [];
                 if (this.setupTab === 'custom') {
                     const lines = document.getElementById('customPlaylistText').value.split('\n').map(l => l.trim()).filter(Boolean);
@@ -1583,24 +2064,22 @@
                         pool.push({
                             artist: parts.length > 1 ? parts[0].trim() : '',
                             title: parts.length > 1 ? parts.slice(1).join(' ').trim() : line,
-                            decade: 'Свой', genre: 'Плейлист'
+                            decade: 'Свой', genre: 'Плейлист', popularity: 90, explicit: false
                         });
                     });
                     pool = [...this.localMp3Tracks, ...pool];
-                    if (pool.length === 0) return this.toast('Добавьте треки в свой плейлист или загрузите MP3!', 'error');
-                    this.roomState.totalRounds = Math.min(this.roomState.totalRounds, pool.length);
+                    if (pool.length === 0) return this.toast('Добавьте треки или MP3!', 'error');
                 } else {
-                    pool = TRACK_CATALOG.filter(t => this.selectedDecades.has(t.decade) && this.selectedGenres.has(t.genre));
+                    pool = [...this.getFilteredPool(), ...this.spotifyTracks];
                     if (pool.length === 0) return this.toast('Нет треков по выбранным фильтрам!', 'error');
-                    // Shuffle pool
                     pool = pool.sort(() => Math.random() - 0.5);
                 }
 
+                this.roomState.totalRounds = Math.min(this.roomState.totalRounds, pool.length);
                 this.playlist = pool.slice(0, this.roomState.totalRounds);
                 this.roomState.currentRound = 0;
                 this.roomState.status = 'playing';
 
-                // Reset scores
                 Object.values(this.roomState.players).forEach(p => { p.score = 0; p.firstNoteCount = 0; });
 
                 this.showView('view-stage');
@@ -1609,41 +2088,11 @@
                 await this.loadRound(0);
             }
 
-            async fetchItunesPreview(track) {
-                if (track.previewUrl) return track; // Already has local MP3 URL
-                const query = encodeURIComponent(`${track.artist} ${track.title}`.trim());
-                try {
-                    const res = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&entity=song&limit=6`);
-                    const data = await res.json();
-                    if (!data.results || data.results.length === 0) return null;
-
-                    let chosen = null;
-                    if (this.roomState.profanityFilter) {
-                        // Prefer Clean / Not Explicit version
-                        chosen = data.results.find(r => r.previewUrl && r.trackExplicitness !== 'explicit');
-                    }
-                    if (!chosen) {
-                        chosen = data.results.find(r => r.previewUrl);
-                    }
-                    if (!chosen) return null;
-
-                    return {
-                        ...track,
-                        previewUrl: chosen.previewUrl,
-                        cover: chosen.artworkUrl100 ? chosen.artworkUrl100.replace('100x100', '300x300') : '',
-                        isExplicit: chosen.trackExplicitness === 'explicit' || track.explicit,
-                        artist: track.artist || chosen.artistName,
-                        title: track.title || chosen.trackName
-                    };
-                } catch (e) {
-                    console.error("iTunes API error:", e);
-                    return null;
-                }
-            }
-
             async loadRound(roundIdx) {
-                this.stopAudioAndTimer();
+                this.isLoadingRound = true;
+                this.stopAudioAndTimer(true);
                 if (roundIdx >= this.playlist.length) {
+                    this.isLoadingRound = false;
                     return this.finishGame();
                 }
 
@@ -1652,7 +2101,8 @@
                 this.roomState.buzz = null;
                 this.roomState.lockedPlayers = [];
                 this.roomState.trackPlaying = false;
-                this.elapsedSec = 0;
+                this.roomState.timerStatus = 'idle';
+                this.roomState.timerElapsedSec = 0;
 
                 document.getElementById('stageRoundBadge').textContent = `Раунд ${roundIdx + 1} / ${this.playlist.length}`;
                 document.getElementById('stageBuzzerPanel').classList.add('hidden');
@@ -1660,27 +2110,39 @@
                 document.getElementById('stageMysteryIcon').classList.remove('hidden');
                 document.getElementById('stageTrackTitle').textContent = '???';
                 document.getElementById('stageTrackArtist').textContent = 'Отгадайте исполнителя и песню';
-                document.getElementById('stageAudioStatus').textContent = 'Загрузка аудио-превью...';
-                this.updateTimerUI(0);
+                document.getElementById('stageAudioStatus').textContent = 'Поиск аудио-превью (iTunes / Deezer)...';
+                this.timer.reset();
+                await this.syncRoomState();
 
                 const rawTrack = this.playlist[roundIdx];
-                const loaded = await this.fetchItunesPreview(rawTrack);
+                const loaded = await resolveAudioPreview(rawTrack, this.roomState.profanityFilter);
 
                 if (!loaded) {
-                    this.toast('Не удалось загрузить превью трека, пропускаем...', 'error');
+                    this.toast('Превью временно недоступно, загружаем следующий трек...', 'info');
                     return this.loadRound(roundIdx + 1);
                 }
 
                 this.playlist[roundIdx] = loaded;
                 this.audio.audioEl.src = loaded.previewUrl;
                 this.audio.audioEl.currentTime = 0;
+                this.isLoadingRound = false;
 
-                const genreLabel = GENRE_LABELS[loaded.genre] || loaded.genre;
-                const decLabel = DECADE_LABELS[loaded.decade] || loaded.decade;
-                document.getElementById('stageTrackTag').textContent = `${genreLabel} • ${decLabel}`;
-                document.getElementById('stageAudioStatus').textContent = loaded.isExplicit && this.roomState.profanityFilter
-                    ? 'Готов (Активен авто-мьют мата)'
+                const genreLabel = GENRE_LABELS[loaded.genre] || loaded.genre || 'Музыка';
+                const decLabel = DECADE_LABELS[loaded.decade] || loaded.decade || '';
+                document.getElementById('stageTrackTag').textContent = decLabel ? `${genreLabel} • ${decLabel}` : genreLabel;
+
+                const popBadge = document.getElementById('stagePopularityBadge');
+                if (loaded.popularity) {
+                    popBadge.classList.remove('hidden');
+                    popBadge.textContent = `🔥 ${loaded.popularity}/100`;
+                } else {
+                    popBadge.classList.add('hidden');
+                }
+
+                const filterInfo = this.roomState.profanityFilter
+                    ? (loaded.isExplicit ? '🔇 Авто-фильтр мата активен' : '🛡️ Clean-версия')
                     : 'Готов к запуску';
+                document.getElementById('stageAudioStatus').textContent = filterInfo;
 
                 this.roomState.currentTrackMeta = {
                     genre: genreLabel,
@@ -1697,13 +2159,13 @@
             }
 
             // =========================================================================
-            // PLAYBACK, TIMER & SPEED MULTIPLIER
+            // PLAYBACK & SPEED MULTIPLIER (0-2.5s x3, 2.5-6s x2, 6-12s x1.5, 12+ x1)
             // =========================================================================
             getMultiplierInfo(sec) {
                 if (sec < 2.5) return { mult: 3.0, label: 'С ПЕРВОЙ НОТЫ! ×3.0', isFirstNote: true, cls: 'gold-shine text-stage-950' };
-                if (sec < 5.0) return { mult: 2.0, label: 'Молниеносно ×2.0', isFirstNote: false, cls: 'bg-pink-500 text-white' };
-                if (sec < 10.0) return { mult: 1.5, label: 'Быстро ×1.5', isFirstNote: false, cls: 'bg-cyan-500 text-stage-950' };
-                return { mult: 1.0, label: 'Уверенно ×1.0', isFirstNote: false, cls: 'bg-purple-500/40 text-purple-100 border border-purple-400/40' };
+                if (sec < 6.0) return { mult: 2.0, label: 'Молниеносно ×2.0', isFirstNote: false, cls: 'bg-pink-500 text-white' };
+                if (sec < 12.0) return { mult: 1.5, label: 'Быстро ×1.5', isFirstNote: false, cls: 'bg-cyan-500 text-stage-950' };
+                return { mult: 1.0, label: 'Стандарт ×1.0', isFirstNote: false, cls: 'bg-purple-500/40 text-purple-100 border border-purple-400/40' };
             }
 
             updateTimerUI(sec) {
@@ -1716,53 +2178,48 @@
 
             async togglePlayPause() {
                 this.audio.init();
-                if (this.isPlaying) {
-                    this.pauseTrack();
-                } else {
-                    await this.playTrack();
-                }
+                if (this.isPlaying) this.pauseTrack();
+                else await this.playTrack();
             }
 
             async playTrack() {
+                if (this.isLoadingRound || this.roomState.buzz) return;
                 try {
+                    if (this.audio.audioEl.ended) {
+                        this.audio.audioEl.currentTime = 0;
+                    }
+                    document.getElementById('stageAudioStatus').textContent = 'Запуск аудио...';
                     await this.audio.audioEl.play();
-                    this.isPlaying = true;
-                    this.roomState.trackPlaying = true;
-                    this.playStartPerf = performance.now() - (this.elapsedSec * 1000);
-
-                    const btn = document.getElementById('btnPlayPause');
-                    btn.innerHTML = '<i class="fa-solid fa-pause"></i> Пауза';
-                    document.getElementById('stageAudioStatus').textContent = 'Воспроизведение...';
-
-                    this.timerInterval = setInterval(() => {
-                        this.elapsedSec = (performance.now() - this.playStartPerf) / 1000;
-                        this.updateTimerUI(this.elapsedSec);
-                        this.checkProfanityAutoMute();
-                    }, 30);
-
-                    this.renderLocalBuzzers();
-                    await this.syncRoomState();
+                    // Timer starts strictly in the <audio> 'playing' event handler
                 } catch (e) {
                     console.error("Play error:", e);
+                    this.timer.pause();
                     this.toast('Нажмите ещё раз для запуска аудио', 'info');
                 }
             }
 
             pauseTrack() {
+                const frozenSec = this.timer.pause();
                 this.audio.audioEl.pause();
                 this.isPlaying = false;
                 this.roomState.trackPlaying = false;
-                if (this.timerInterval) { clearInterval(this.timerInterval); this.timerInterval = null; }
+                this.roomState.timerElapsedSec = frozenSec;
+                this.roomState.timerStatus = this.roomState.buzz ? 'buzzed' : 'paused';
                 document.getElementById('btnPlayPause').innerHTML = '<i class="fa-solid fa-play"></i> Продолжить трек';
                 this.renderLocalBuzzers();
                 this.syncRoomState();
             }
 
-            stopAudioAndTimer() {
+            stopAudioAndTimer(clearSrc = false) {
                 this.audio.audioEl.pause();
+                this.audio.audioEl.currentTime = 0;
+                if (clearSrc) {
+                    this.audio.audioEl.removeAttribute('src');
+                    this.audio.audioEl.load();
+                }
                 this.isPlaying = false;
+                this.timer.reset();
                 this.audio.setAutoMute(false);
-                if (this.timerInterval) { clearInterval(this.timerInterval); this.timerInterval = null; }
                 const btn = document.getElementById('btnPlayPause');
                 if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> Запустить трек';
             }
@@ -1792,7 +2249,7 @@
             }
 
             // =========================================================================
-            // BUZZER MECHANICS (HOST + LOCAL + REMOTE PLAYER)
+            // BUZZER MECHANICS
             // =========================================================================
             renderLocalBuzzers() {
                 if (this.role !== 'local') return;
@@ -1815,24 +2272,26 @@
             triggerBuzz(playerId) {
                 if (!this.isPlaying || this.roomState.buzz) return;
                 if (this.roomState.lockedPlayers.includes(playerId)) return;
-
                 const player = this.roomState.players[playerId];
                 if (!player) return;
 
-                const m = this.getMultiplierInfo(this.elapsedSec);
+                const exactSec = this.timer.pause();
+                const m = this.getMultiplierInfo(exactSec);
                 const team = this.roomState.teams.find(t => t.id === player.teamId);
 
                 this.roomState.buzz = {
                     playerId: player.id,
                     playerName: player.name,
                     teamName: this.roomState.gameMode === 'teams' && team ? team.name : '',
-                    timeSec: Number(this.elapsedSec.toFixed(2)),
+                    timeSec: exactSec,
                     multiplier: m.mult,
                     multLabel: m.label,
                     isFirstNote: m.isFirstNote,
                     typedAnswer: ''
                 };
                 this.roomState.status = 'buzzed';
+                this.roomState.timerStatus = 'buzzed';
+                this.roomState.timerElapsedSec = exactSec;
                 this.onHostBuzzReceived(this.roomState.buzz);
                 this.syncRoomState();
             }
@@ -1841,6 +2300,7 @@
                 this.pauseTrack();
                 if (buzz.isFirstNote) {
                     this.audio.sfxFirstNote();
+                    this.launchConfetti(65);
                     this.toast(`🔥 ${buzz.playerName} — С ПЕРВОЙ НОТЫ! (×3.0)`, 'gold');
                 } else {
                     this.audio.sfxBuzzer();
@@ -1851,8 +2311,7 @@
             renderHostBuzzPanel() {
                 const buzz = this.roomState.buzz;
                 if (!buzz) return;
-                const panel = document.getElementById('stageBuzzerPanel');
-                panel.classList.remove('hidden');
+                document.getElementById('stageBuzzerPanel').classList.remove('hidden');
 
                 document.getElementById('buzzerPlayerName').textContent = buzz.teamName
                     ? `${buzz.playerName} (${buzz.teamName})`
@@ -1939,7 +2398,7 @@
             }
 
             // =========================================================================
-            // PLAYER CONTROLLER ACTIONS (MOBILE)
+            // MOBILE PLAYER CONTROLLER
             // =========================================================================
             renderPlayerController() {
                 const me = this.roomState.players[this.playerId];
@@ -1950,53 +2409,76 @@
                     document.getElementById('playerCtrlTeam').textContent = this.roomState.gameMode === 'teams' && team ? team.name : 'Личный зачёт';
                 }
 
-                if (this.roomState.status === 'finished') {
-                    return this.renderVictoryScreen();
-                }
+                if (this.roomState.status === 'finished') return this.renderVictoryScreen();
 
                 const btn = document.getElementById('playerBuzzerBtn');
                 const hint = document.getElementById('playerBuzzerHint');
                 const statusText = document.getElementById('playerStatusText');
                 const statusSub = document.getElementById('playerStatusSub');
                 const answerBox = document.getElementById('playerAnswerBox');
+                const timerEl = document.getElementById('playerTimerDisplay');
 
                 const locked = (this.roomState.lockedPlayers || []).includes(this.playerId);
                 const buzz = this.roomState.buzz;
+                const syncedSec = Number(this.roomState.timerElapsedSec || 0).toFixed(2);
+
+                if (timerEl) {
+                    if (this.roomState.timerStatus === 'idle' || this.roomState.status === 'lobby') {
+                        timerEl.textContent = '0.00 с';
+                    } else if (buzz) {
+                        timerEl.textContent = `⏸ ${Number(buzz.timeSec || syncedSec).toFixed(2)} с`;
+                    } else if (this.roomState.timerStatus === 'paused') {
+                        timerEl.textContent = `⏸ ${syncedSec} с (Пауза)`;
+                    } else if (this.roomState.trackPlaying) {
+                        timerEl.textContent = '▶ Идёт отсчёт...';
+                    } else {
+                        timerEl.textContent = `${syncedSec} с`;
+                    }
+                }
 
                 if (this.roomState.status === 'lobby') {
                     btn.disabled = true;
-                    hint.textContent = 'Лобби';
-                    statusText.textContent = 'Вы в комнате!';
-                    statusSub.textContent = 'Ждём, пока ведущий запустит игру...';
+                    hint.textContent = 'Ожидание старта';
+                    statusText.textContent = 'Вы в лобби!';
+                    statusSub.textContent = 'Ведущий скоро начнёт музыкальный конкурс';
                     answerBox.classList.add('hidden');
                 } else if (buzz) {
                     btn.disabled = true;
-                    const isMe = buzz.playerId === this.playerId;
-                    hint.textContent = isMe ? 'ВЫ ПЕРВЫЙ!' : 'ЗАНЯТО';
-                    statusText.textContent = isMe
-                        ? `🔥 Вы нажали первым! (${buzz.timeSec} с)`
-                        : `Опередил: ${buzz.playerName} (${buzz.timeSec} с)`;
-                    statusSub.textContent = buzz.multLabel;
-                    answerBox.classList.toggle('hidden', !isMe);
+                    if (buzz.playerId === this.playerId) {
+                        hint.textContent = 'ВЫ ПЕРВЫЙ!';
+                        statusText.textContent = `🔥 Вы нажали за ${Number(buzz.timeSec || 0).toFixed(2)} сек!`;
+                        statusSub.textContent = buzz.multLabel || 'Отвечайте ведущему!';
+                        answerBox.classList.remove('hidden');
+                    } else {
+                        hint.textContent = 'Кнопка занята';
+                        statusText.textContent = `Отвечает ${buzz.playerName}`;
+                        statusSub.textContent = 'Ждём вердикт ведущего...';
+                        answerBox.classList.add('hidden');
+                    }
+                } else if (this.roomState.status === 'revealed') {
+                    btn.disabled = true;
+                    hint.textContent = 'Раунд завершён';
+                    const meta = this.roomState.currentTrackMeta;
+                    statusText.textContent = meta ? `${meta.artist} — ${meta.title}` : 'Ответ открыт';
+                    statusSub.textContent = 'Ожидаем следующий трек...';
+                    answerBox.classList.add('hidden');
                 } else if (locked) {
                     btn.disabled = true;
-                    hint.textContent = 'БЛОК';
-                    statusText.textContent = 'Вы уже отвечали в этом раунде';
-                    statusSub.textContent = 'Ждём следующий трек...';
+                    hint.textContent = 'Блокировка';
+                    statusText.textContent = 'Вы уже ошиблись в этом раунде';
+                    statusSub.textContent = 'Ждите следующую песню';
                     answerBox.classList.add('hidden');
                 } else if (this.roomState.trackPlaying) {
                     btn.disabled = false;
-                    hint.textContent = 'ЖМИТЕ!';
-                    statusText.textContent = '🎵 ТРЕК ИГРАЕТ!';
-                    statusSub.textContent = 'Нажмите кнопку, как только узнаете песню!';
+                    hint.textContent = 'ЖМИТЕ СКОРЕЕ!';
+                    statusText.textContent = '🎵 Музыка играет!';
+                    statusSub.textContent = 'Чем быстрее нажмёте, тем выше множитель!';
                     answerBox.classList.add('hidden');
                 } else {
                     btn.disabled = true;
-                    hint.textContent = 'ПАУЗА';
-                    statusText.textContent = this.roomState.currentTrackMeta?.revealed
-                        ? `Ответ: ${this.roomState.currentTrackMeta.artist} — ${this.roomState.currentTrackMeta.title}`
-                        : 'Приготовьтесь...';
-                    statusSub.textContent = 'Ждём запуска музыки ведущим';
+                    hint.textContent = 'Пауза / Ожидание';
+                    statusText.textContent = this.roomState.timerStatus === 'paused' ? 'Трек на паузе' : 'Приготовьтесь...';
+                    statusSub.textContent = 'Ведущий вот-вот запустит музыку';
                     answerBox.classList.add('hidden');
                 }
 
@@ -2004,59 +2486,63 @@
             }
 
             async playerPressBuzzer() {
-                if (!firebaseReady || !this.roomCode) return;
                 if (navigator.vibrate) navigator.vibrate(80);
                 this.audio.sfxBuzzer();
 
-                const ref = getRoomDocRef(this.roomCode);
-                try {
-                    await runTransaction(db, async (tx) => {
-                        const snap = await tx.get(ref);
-                        if (!snap.exists()) return;
-                        const data = snap.data();
-                        if (data.buzz || !data.trackPlaying) return;
-                        if ((data.lockedPlayers || []).includes(this.playerId)) return;
+                if (transportMode === 'firebase' && this.roomCode) {
+                    const ref = getRoomDocRef(this.roomCode);
+                    try {
+                        await runTransaction(db, async (tx) => {
+                            const snap = await tx.get(ref);
+                            if (!snap.exists()) return;
+                            const data = snap.data();
+                            if (data.buzz || !data.trackPlaying) return;
+                            if ((data.lockedPlayers || []).includes(this.playerId)) return;
 
-                        const me = data.players[this.playerId];
-                        const team = (data.teams || []).find(t => t.id === me.teamId);
-                        // Estimate elapsed time safely
-                        const approxTime = 2.0;
-                        const m = this.getMultiplierInfo(approxTime);
+                            const me = data.players[this.playerId];
+                            const team = (data.teams || []).find(t => t.id === me.teamId);
+                            const elapsed = data.playStartEpoch ? Math.max(0.1, (Date.now() - data.playStartEpoch) / 1000) : 2.0;
+                            const timeSec = Number(elapsed.toFixed(2));
+                            const m = this.getMultiplierInfo(timeSec);
 
-                        tx.update(ref, {
-                            status: 'buzzed',
-                            trackPlaying: false,
-                            buzz: {
-                                playerId: this.playerId,
-                                playerName: me.name,
-                                teamName: data.gameMode === 'teams' && team ? team.name : '',
-                                timeSec: approxTime,
-                                multiplier: m.mult,
-                                multLabel: m.label,
-                                isFirstNote: m.isFirstNote,
-                                typedAnswer: ''
-                            }
+                            tx.update(ref, {
+                                status: 'buzzed',
+                                trackPlaying: false,
+                                timerStatus: 'buzzed',
+                                timerElapsedSec: timeSec,
+                                buzz: {
+                                    playerId: this.playerId,
+                                    playerName: me.name,
+                                    teamName: data.gameMode === 'teams' && team ? team.name : '',
+                                    timeSec,
+                                    multiplier: m.mult,
+                                    multLabel: m.label,
+                                    isFirstNote: m.isFirstNote,
+                                    typedAnswer: ''
+                                }
+                            });
                         });
-                    });
-                } catch (e) {
-                    console.error("Buzz transaction error:", e);
+                    } catch (e) { console.error("Buzz tx error:", e); }
+                } else if (this.bc) {
+                    this.bc.postMessage({ type: 'buzz_req', playerId: this.playerId });
                 }
             }
 
             async submitPlayerTypedAnswer() {
                 const text = document.getElementById('playerAnswerInput').value.trim();
-                if (!text || !firebaseReady || !this.roomCode) return;
-                try {
-                    await updateDoc(getRoomDocRef(this.roomCode), {
-                        'buzz.typedAnswer': censorText(text, this.roomState.profanityFilter)
-                    });
-                    document.getElementById('playerAnswerInput').value = '';
-                    this.toast('Ответ отправлен ведущему!', 'success');
-                } catch (e) {}
+                if (!text) return;
+                const clean = censorText(text, this.roomState.profanityFilter);
+                if (transportMode === 'firebase' && this.roomCode) {
+                    try { await updateDoc(getRoomDocRef(this.roomCode), { 'buzz.typedAnswer': clean }); } catch (e) {}
+                } else if (this.bc) {
+                    this.bc.postMessage({ type: 'typed_answer', text: clean });
+                }
+                document.getElementById('playerAnswerInput').value = '';
+                this.toast('Ответ отправлен ведущему!', 'success');
             }
 
             // =========================================================================
-            // LEADERBOARD & VICTORY PODIUM
+            // LEADERBOARD & VICTORY
             // =========================================================================
             renderLeaderboard(containerId) {
                 const el = document.getElementById(containerId);
@@ -2100,8 +2586,10 @@
             }
 
             async finishGame() {
-                this.stopAudioAndTimer();
+                this.stopAudioAndTimer(true);
                 this.roomState.status = 'finished';
+                this.roomState.timerStatus = 'idle';
+                this.roomState.timerElapsedSec = 0;
                 await this.syncRoomState();
                 this.renderVictoryScreen();
             }
@@ -2109,7 +2597,7 @@
             renderVictoryScreen() {
                 this.showView('view-victory');
                 this.audio.sfxVictory();
-                this.launchConfetti();
+                this.launchConfetti(130);
 
                 const players = Object.values(this.roomState.players);
                 const standingsEl = document.getElementById('victoryStandings');
@@ -2142,13 +2630,16 @@
             }
 
             playAgain() {
+                this.stopAudioAndTimer(true);
                 this.roomState.status = 'lobby';
+                this.roomState.timerStatus = 'idle';
+                this.roomState.timerElapsedSec = 0;
                 this.openLobbyUI();
                 this.syncRoomState();
             }
 
             // =========================================================================
-            // LIVE CANVAS AUDIO VISUALIZER & CONFETTI
+            // VISUALIZER & CONFETTI
             // =========================================================================
             startVisualizerLoop() {
                 const canvas = document.getElementById('visualizerCanvas');
@@ -2160,8 +2651,7 @@
                         canvas.width = canvas.clientWidth;
                         canvas.height = canvas.clientHeight;
                     }
-                    const w = canvas.width;
-                    const h = canvas.height;
+                    const w = canvas.width, h = canvas.height;
                     ctx.clearRect(0, 0, w, h);
 
                     const bars = 48;
@@ -2201,22 +2691,22 @@
                 draw();
             }
 
-            launchConfetti() {
+            launchConfetti(count = 110) {
                 const canvas = document.getElementById('confettiCanvas');
                 const ctx = canvas.getContext('2d');
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
-                const pieces = Array.from({ length: 110 }, () => ({
+                const pieces = Array.from({ length: count }, () => ({
                     x: Math.random() * canvas.width,
-                    y: Math.random() * -canvas.height,
+                    y: Math.random() * -canvas.height * 0.6,
                     r: 4 + Math.random() * 6,
-                    dy: 2 + Math.random() * 4,
-                    dx: (Math.random() - 0.5) * 2,
+                    dy: 2.5 + Math.random() * 4.5,
+                    dx: (Math.random() - 0.5) * 2.5,
                     color: ['#a855f7', '#06b6d4', '#ec4899', '#f59e0b', '#10b981'][Math.floor(Math.random() * 5)]
                 }));
                 let frames = 0;
                 const anim = () => {
-                    if (frames++ > 220) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+                    if (frames++ > 180) { ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     pieces.forEach(p => {
                         p.y += p.dy; p.x += p.dx;
@@ -2229,7 +2719,6 @@
             }
         }
 
-        // Expose globally for inline HTML event handlers
         window.app = new MusicQuizApp();
     </script>
 </body>
